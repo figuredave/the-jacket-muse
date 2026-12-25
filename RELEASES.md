@@ -67,3 +67,15 @@ guilty conscience. The ledger removes the guilt and keeps the list.
 [ADD A SECTION PER RELEASE. NEVER DELETE A SECTION — A RELEASE THAT
 SHIPPED NOTHING STILL GETS ITS SECTION, WITH EVERY PIECE MARKED ROLLED.
 THE EMPTY RELEASE IS THE LEDGER PROVING IT WORKS.]
+
+## Additions after v0.1 (2026-12-25)
+
+- **multiplatform.py** — the multi-platform runner: one piece of content,
+  several platforms at once, same concepts everywhere. Calls the
+  gatekeeper's own verdict per venue, adds each venue's format rules
+  (hashtag caps, link policy, AI disclosure line) when they're in the
+  config, enforces the pace gap between venues, and records every post
+  through the gate. Smoke-tested 5/5 against the gatekeeper; the kit
+  suite still passes 14/14.
+- **CONTRIBUTING.md** — the joining law: owner approves every change,
+  good faith only (no malice), and proof earns the yes.
