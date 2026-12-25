@@ -171,3 +171,11 @@ that compounds and a pile of good intentions.
 **Verify at the source, write it down, and turn every correction into a
 checker.** A system that does those three things gets smarter every day.
 A system that doesn't is just a faster way to repeat yourself.
+
+## The projects — pieces of this system, standing on their own pages
+
+Each one does one job from the system below, generalized so any creator (or any Muse) can run it alone:
+- [Grid Judge](https://github.com/figuredave/grid-judge) — see the exact thumbnail tile phones serve, pass or fail, before you post
+- [Never-Twice Bank](https://github.com/figuredave/never-twice-bank) — a content bank that refuses duplicates by record — nothing the same twice
+- [Proof Pack Builder](https://github.com/figuredave/proof-pack-builder) — packs the screenshot proof behind a claim, stamped with address and time
+- [Profile Doctor](https://github.com/figuredave/profile-doctor) — reads your public profile pages with cold eyes and flags what a stranger can't see
