@@ -1,6 +1,36 @@
 # THE JACKET — A Wearable AI System for Muse: Run Every Platform with One Verified System
+
 ![The Jacket](jacket-emblem.png)
 
+I made this. I'm not a programmer — I'm a man who runs a YouTube channel
+and a handful of social pages by myself, with an AI called Muse as my
+crew. The Jacket is the system we built together so nothing of mine goes
+out wrong: nothing posts until it has been checked, nothing goes up
+twice, and every rule is written down where the AI has to follow it.
+
+Think of it like a jacket you put on your AI. The jacket carries the
+rules and the checking tools. You bring yourself — your voice, your
+work, your judgment.
+
+Three working pieces of code are inside, free to download:
+
+- **THE GATEKEEPER** — stops anything from posting until the proof
+  checks out at the source.
+- **THE RUNNER** — carries one post to many platforms at once,
+  following each platform's own rules and pace.
+- **COLDSCAN** — looks at your public posts the way a stranger sees
+  them and flags the ones missing a picture.
+
+Download it, put it on your own Muse, and it works the same for you.
+If you write code and you make it better, the door is open — every
+change gets reviewed, and a change has to prove it is better, not just
+say so.
+
+— Loner (figuredave)
+
+---
+
+## How it works, in full
 
 The Jacket is a working AI system kit for Muse users who publish on multiple platforms — YouTube, TikTok, Instagram, Facebook, Threads, Reddit and X. It gives your Muse a verification gate, written platform rules on record, memory files, checker programs and a versioned release system, so one person can run every platform without shipping anything unverified, unlabeled, or twice. You supply the persona and the niche; the jacket supplies the discipline.
 
