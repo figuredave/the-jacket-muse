@@ -30,27 +30,23 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gatekeeper import load_config, load_state, status_of  # noqa: E402
 
 
-def violations(cfg, st):
+def violations(cfg, state):
     out = []
-    for item_id, item in sorted(st["items"].items()):
+    for item_id, item in sorted(state["items"].items()):
         status, _, _ = status_of(cfg, item)
         seen = {}
         for post in item.get("posts", []):
-            venue, d, url = post["venue"], post["date"], post["url"]
+            venue, date, url = post["venue"], post["date"], post["url"]
             if status != "verified":
-                out.append(
-                    "UNVERIFIED POST: %s posted to %s on %s while %s (%s)"
-                    % (item_id, venue, d, status, url))
-            if not st["venues"].get(venue, {}).get("rules_read"):
-                out.append(
-                    "UNREAD VENUE: %s posted to %s on %s, but %s has no "
-                    "rules-read date on record (%s)"
-                    % (item_id, venue, d, venue, url))
-            key = (venue, d)
+                message = "UNVERIFIED POST: %s posted to %s on %s while %s (%s)" % (item_id, venue, date, status, url)
+                out.append(message)
+            if not state["venues"].get(venue, {}).get("rules_read"):
+                message = "UNREAD VENUE: %s posted to %s on %s, but %s has no rules-read date on record (%s)" % (item_id, venue, date, venue, url)
+                out.append(message)
+            key = (venue, date)
             if key in seen:
-                out.append(
-                    "DOUBLE POST: %s posted to %s twice on %s (%s and %s)"
-                    % (item_id, venue, d, seen[key], url))
+                message = "DOUBLE POST: %s posted to %s twice on %s (%s and %s)" % (item_id, venue, date, seen[key], url)
+                out.append(message)
             else:
                 seen[key] = url
     return out
@@ -58,15 +54,15 @@ def violations(cfg, st):
 
 def main(argv):
     args = list(argv)
-    cfg_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                            "gate-config.json")
+    here = os.path.dirname(os.path.abspath(__file__))
+    cfg_path = os.path.join(here, "gate-config.json")
     if "--config" in args:
         i = args.index("--config")
         cfg_path = args[i + 1]
         del args[i:i + 2]
     cfg = load_config(cfg_path)
-    st = load_state(cfg, cfg_path)
-    bad = violations(cfg, st)
+    state = load_state(cfg, cfg_path)
+    bad = violations(cfg, state)
     for line in bad:
         print(line)
     return 1 if bad else 0
