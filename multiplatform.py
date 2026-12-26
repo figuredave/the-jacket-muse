@@ -30,53 +30,66 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gatekeeper as gk
 
 
-def _d(text):
+def _parse_date(text):
     return _dt.date.fromisoformat(text)
 
 
-def plan_run(cfg, st, item_id, venues, date, pace_gap_days=None,
+def pace_reasons(item, venue, date, gap):
+    """All pace-violation messages for one venue (empty list if none).
+
+    The pace rule: the same item never spreads to another venue faster
+    than the per-venue minimum gap (in days). Posts to the venue itself
+    do not count.
+    """
+    found = []
+    if not gap or item is None:
+        return found
+    for post in item.get("posts", []):
+        if post["venue"] == venue:
+            continue
+        delta = (_parse_date(date) - _parse_date(post["date"])).days
+        if 0 <= delta < gap:
+            message = ("pace: posted to %s on %s, only %dd ago "
+                "(< %dd gap)" % (post["venue"], post["date"], delta, gap))
+            found.append(message)
+    return found
+
+
+def plan_run(cfg, state, item_id, venues, date, pace_gap_days=None,
              hashtags=0, has_link_in_body=False, is_ai=False,
              ai_disclosure_included=False):
     """One plan dict per venue: {"venue", "verdict", "reasons"}."""
     pace_gap_days = pace_gap_days or {}
     extras = cfg.get("venue_extras", {})
     plans = []
-    item = st["items"].get(item_id)
+    item = state["items"].get(item_id)
     for venue in venues:
         reasons = []
-        ok, why = gk.canpost_reason(cfg, st, item_id, venue)
+        ok, why = gk.canpost_reason(cfg, state, item_id, venue)
         if not ok:
             reasons.extend(why)
-        ex = extras.get(venue, {})
-        cap = ex.get("max_hashtags")
+        venue_extras = extras.get(venue, {})
+        cap = venue_extras.get("max_hashtags")
         if cap is not None and hashtags > cap:
             reasons.append("hashtags %d over this venue's cap %d"
-                           % (hashtags, cap))
-        if has_link_in_body and ex.get("links_in_body") is False:
+                % (hashtags, cap))
+        if has_link_in_body and venue_extras.get("links_in_body") is False:
             reasons.append("links do not ride in this venue's post body "
-                           "(move the link to a comment)")
-        if is_ai and ex.get("ai_disclosure") == "caption_top" \
+                "(move the link to a comment)")
+        if is_ai and venue_extras.get("ai_disclosure") == "caption_top" \
                 and not ai_disclosure_included:
             reasons.append("AI item: disclosure line must ride at the "
-                           "top of the caption")
+                "top of the caption")
         gap = pace_gap_days.get(venue, 0)
-        if gap and item is not None:
-            for post in item.get("posts", []):
-                if post["venue"] == venue:
-                    continue
-                delta = (_d(date) - _d(post["date"])).days
-                if 0 <= delta < gap:
-                    reasons.append(
-                        "pace: posted to %s on %s, only %dd ago "
-                        "(< %dd gap)" % (post["venue"], post["date"],
-                                         delta, gap))
-        plans.append({"venue": venue,
-                      "verdict": "STOP" if reasons else "CLEAR",
-                      "reasons": reasons})
+        reasons.extend(pace_reasons(item, venue, date, gap))
+        plan = {"venue": venue,
+                "verdict": "STOP" if reasons else "CLEAR",
+                "reasons": reasons}
+        plans.append(plan)
     return plans
 
 
-def record_run(cfg, cfg_path, st, item_id, plans, date, urls):
+def record_run(cfg, cfg_path, state, item_id, plans, date, urls):
     """Log posts that went up. urls: {venue: url}. Saves state."""
     done = []
     for plan in plans:
@@ -84,23 +97,24 @@ def record_run(cfg, cfg_path, st, item_id, plans, date, urls):
         if venue not in urls:
             continue
         if plan["verdict"] != "CLEAR":
-            raise ValueError("refusing to record %s: plan was STOP (%s)"
-                             % (venue, "; ".join(plan["reasons"])))
-        st["items"][item_id].setdefault("posts", []).append(
+            raise ValueError(
+                "refusing to record %s: plan was STOP (%s)"
+                % (venue, "; ".join(plan["reasons"])))
+        state["items"][item_id].setdefault("posts", []).append(
             {"venue": venue, "date": date, "url": urls[venue]})
         done.append(venue)
     if done:
-        gk.save_state(cfg, cfg_path, st)
+        gk.save_state(cfg, cfg_path, state)
     return done
 
 
 def format_plans(plans):
     out = []
-    for p in plans:
-        if p["verdict"] == "CLEAR":
-            out.append("%s: CLEAR" % p["venue"])
+    for plan in plans:
+        if plan["verdict"] == "CLEAR":
+            out.append("%s: CLEAR" % plan["venue"])
         else:
-            out.append("%s: STOP - %s" % (p["venue"], "; ".join(p["reasons"])))
+            out.append("%s: STOP - %s" % (plan["venue"], "; ".join(plan["reasons"])))
     return "\n".join(out)
 
 
@@ -108,6 +122,6 @@ if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
     cfg_path = os.path.join(here, "gate-config.json")
     cfg = gk.load_config(cfg_path)
-    st = gk.load_state(cfg, cfg_path)
+    state = gk.load_state(cfg, cfg_path)
     print("multiplatform runner ready - venues on record:",
-          ", ".join(sorted(st["venues"])))
+          ", ".join(sorted(state["venues"])))
