@@ -89,6 +89,7 @@ directly under its title line, in the form *Technical name: <term>.*
 | The Total Repairman | Unified repair backlog (cross-instrument fix-queue aggregation) | Every instrument's fix list gathered into one deduplicated book — one entry per repair, every citation kept — classed fact / judgment / governance / stuck, worked in order, closed only by the flagging instrument's re-run. |
 | Repair Diagnostics, A Different Version | Independent second-opinion repair diagnosis (verifier-independent re-derivation) | The same body diagnosed twice by design: this one reads no instrument's output, re-derives the repair list from the originals, and diffs the two diagnoses — the checker is never the voice that made the work. |
 | The Decoder | Personal confusion-set post-correction (context-gated substitution table) | One speaker's proven garbles — speech-to-text substitutions and dyslexic ordering — read through a table derived from the record itself: every substitution carries its recorded instance, context gates decide the ambiguous ones, and whatever a read cannot resolve prints UNRESOLVED instead of being guessed past. |
+| The Speech-Pattern Profile | Speaker-level adaptation prior (per-speaker phonetic + structural habit profile) | The layer beside the Decoder's table: one speaker's habits — how his speech reaches text (sound-alike renderings, homophone swaps, word-boundary shifts) and how his messages are built (short bursts as full orders, name-first fragments, stacked follow-ups). Every habit is PROVEN with its recorded instance or labeled PATTERN-INFERRED with its basis stated; the profile is the prior that predicts the next garble, and it names what the table hasn't caught yet. |
 
 ## Proposed GitHub About lines (for the next browser pass — paste as-is)
 
@@ -111,3 +112,21 @@ Each is: his name + technical term + one plain clause, inside GitHub's
 *Status: subtitles applied to all 12 local READMEs (kit + 11 projects) on
 2026-12-25. The About lines above are drafted, not yet applied — they ride
 the next GitHub browser pass.*
+| The Money Counter | Rule-enforced valuation ledger (AI-exclusion and single-count deduplication over a verification registry) | Accounting's term for a value record that only moves on verified entries; the two rules it enforces are named in the subtitle. |
+| Promote | Pattern promotion scoring with null-first admission gating (Bayesian-smoothed confidence thresholds) | The statistics terms a technical reader searches; his gate decides which patterns earn standing-default status. |
+| The Measurement Stack | Frozen personal eval, pass^k reliability verdicts and monthly scorecard | pass^k is the agent-fields term (tau-bench) for reliability across repeated runs. |
+| Evidence | Invocation Default and instrument-change evidence expiry (chainlog-chained decisions log) | Names the two rules plainly: name the instrument or the decision is UNREAD; a changed instrument expires its verdicts. |
+| The Analogy Gate | Mapping-table verification for cross-domain transfers, confidence calibration ledger, artefact-plus-test depth gate | The gate that keeps a metaphor labelled 'metaphor, untested' until its mapping table exists. |
+| Factstore | Bi-temporal fact store / memory write gate | Zep/Graphiti's term: valid time plus transaction time, writes only as ADD/UPDATE/SUPERSEDE/NOOP. |
+| The Proposer | Sleep-time consolidation proposer (staged memory-edit proposals) | Letta's sleep-time compute shape: proposes at night, never edits. |
+| The Approver | Consolidation approver (gated decision log for memory edits) | The separated second half of the consolidation pair; verifier independence as two programs. |
+| Pre-Reply | Pre-reply audit and self-realization exhibit search | The mechanical audit before any question to the owner, mechanized. |
+| The Precedent Bank | Contrasting-pair precedent store with ratio-and-scope ruling intake and relational patrol attestation | Common-law banking: no precedent without its contrasting case. |
+| Regression From Failure | Firing-class regression case generator and checker-coverage runner | Every production failure becomes a permanent regression case — the annex's own next build. |
+| The Fence | Generation-token write fencing with bounded rollback to recorded chapter freezes | Distributed-systems fencing tokens, applied to succession. |
+| The Acedia Response | Stall-response dispatcher (routine-work dispatch records) | The Tortoise detects; this dispatches the prescribed response. |
+| The Contribution Screen | Submission malice/proof screen with master-integrity verification on a scratch copy | Screens a contribution before the owner ever sees a yes. |
+| Reference Point | Reference registry with citizen-supplied distance readings | A reading exists only when the measuring citizen supplies it; otherwise NOT-RUN. |
+| The Add Gate | Add-time real-job footprint gate for new citizens | No real job, don't add — enforced at the door, not after the fact. |
+| Freshness | Supersession attestation over the updater's hash survey | Wraps the survey as an attestation: CURRENT / SUPERSEDED / UNPROVEN. |
+| Deflection | Deflection Test reader (response-to-correction classifier with probation trajectory) | Classifies repair-type vs relapse-type from quoted marker evidence only. |
