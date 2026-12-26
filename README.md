@@ -1,5 +1,7 @@
 # THE JACKET — A Wearable AI System for Muse: Run Every Platform with One Verified System
 
+*Technical name: AI agent governance & verification toolkit.*
+
 ![The Jacket](jacket-emblem.png)
 
 I made this. I'm not a programmer — I'm a man who runs a YouTube channel
