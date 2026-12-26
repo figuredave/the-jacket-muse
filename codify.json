@@ -1,0 +1,1044 @@
+{
+  "about": "THE CODIFICATION CENSUS (David's capstone order, 2026-12-25 23:55 \u2014 MAKE EVERYTHING CODE). One entry per standing rule in the law corpus: MEMORY.md, patterns.md, post-board.md, the rules checklist, and the topic files. Status: coded (a named program enforces/checks it; the check is cited as a marker string located in that program's source at census time), partial (a program touches it; the gap is stated), words (nothing runnable; why it stays words is stated: judgment / external / not-yet-designed). The census re-verifies every coded marker on each run \u2014 a marker not found demotes the entry in the printed coverage.",
+  "entries": [
+    {
+      "id": "gate-two-readings",
+      "rule": "verified_real only when description clean AND Studio AI reads No \u2014 two readings at the source, recorded as values",
+      "source": "MEMORY.md platform safety; post-board law 3",
+      "status": "coded",
+      "program": "gate.py",
+      "check": "verified_real"
+    },
+    {
+      "id": "canpost-before-realonly-post",
+      "rule": "gate.py canpost must PASS before any post to a real-only space; a FAIL is a hard stop, no override",
+      "source": "post-board law 3; MEMORY.md GATEKEEPER",
+      "status": "coded",
+      "program": "gate.py",
+      "check": "canpost"
+    },
+    {
+      "id": "venue-rules-on-record",
+      "rule": "a venue's own rules are read and on record in the gate before any work or post there; no record = no post",
+      "source": "MEMORY.md platform safety; post-board law 5",
+      "status": "coded",
+      "program": "gate.py",
+      "check": "rules_read"
+    },
+    {
+      "id": "venue-rules-watched",
+      "rule": "venue rules are watched for changes after the first reading",
+      "source": "MEMORY.md platform safety (watch them for changes)",
+      "status": "partial",
+      "program": "upstream.py",
+      "gap": "seeded quiet only for reddit, youtube, tiktok; 10 of 13 venues NOT-RUN \u2014 the watcher exists, its coverage does not"
+    },
+    {
+      "id": "warning-means-stop",
+      "rule": "a platform warning dialog means stop and check \u2014 never submit anyway",
+      "source": "post-board law 5; topics/socials-and-sharing.md venue rules",
+      "status": "partial",
+      "program": "right.py",
+      "gap": "the bounce judges planned actions before they are taken; a live warning dialog is seen by a worker in a browser, where no program stands"
+    },
+    {
+      "id": "no-mature-labels",
+      "rule": "never label anything of his mature / 18+ / NSFW, anywhere, ever",
+      "source": "MEMORY.md platform safety (2026-12-21)",
+      "status": "coded",
+      "program": "right.py",
+      "check_file": "right.json",
+      "check": "No mature/18+/NSFW labels ever"
+    },
+    {
+      "id": "guideline-guard-bounce",
+      "rule": "a consequential action is bounced off the standing law before it runs; uncovered consequential ground is David's call, never improvised",
+      "source": "MEMORY.md GUIDELINE GUARD; patterns.md (Do What's Right)",
+      "status": "coded",
+      "program": "right.py",
+      "check": "bounce"
+    },
+    {
+      "id": "duplicates-never-deleted",
+      "rule": "a true duplicate video is never deleted \u2014 the least-performing is unlisted",
+      "source": "MEMORY.md YouTube guidelines; post-board law 7",
+      "status": "coded",
+      "program": "right.py",
+      "check_file": "right.json",
+      "check": "delete-true-duplicate"
+    },
+    {
+      "id": "duplicate-court",
+      "rule": "duplicate verdicts only on evidence (same figure + duration + title/transcript/footage marks); the lowest-viewed is unlisted in David's review pass",
+      "source": "topics/figuredave-rules.md; sandbox police record",
+      "status": "coded",
+      "program": "police.py",
+      "check": "UNLISTED"
+    },
+    {
+      "id": "ai-real-separation",
+      "rule": "AI and real never mix; Reddit is real-only \u2014 no AI pictures, videos, mentions, no kaiju",
+      "source": "MEMORY.md HUMANS DON'T LIKE AI; post-board law 4",
+      "status": "coded",
+      "program": "dog.py",
+      "check": "real-only"
+    },
+    {
+      "id": "ai-disclosure-at-posting",
+      "rule": "realistic AI Muse posts carries the platform AI label + a disclosure line atop the caption, at posting, never after",
+      "source": "MEMORY.md AI DISCLOSURE EVERY APP; rules-checklist Meta protocol",
+      "status": "partial",
+      "program": "guardrails.py",
+      "gap": "the ai_rail exists for any program that calls it and the uploader verifies uploads; the Facebook/Instagram post path has no standing post-hoc audit that label + disclosure actually landed"
+    },
+    {
+      "id": "grid-rule-tile",
+      "rule": "covers are judged only on the served grid tile; text cut off there = fail",
+      "source": "MEMORY.md Grid Rule; post-board law 8",
+      "status": "coded",
+      "program": "owl.py",
+      "check": "master_point"
+    },
+    {
+      "id": "fb-grid-rule",
+      "rule": "the Grid Rule standard judges Facebook Reel covers on the tiles Facebook serves",
+      "source": "post-board amendment 2026-12-23 (thumbnail rules everywhere)",
+      "status": "coded",
+      "program": "fbowl.py",
+      "check": "FB OWL"
+    },
+    {
+      "id": "covers-never-duplicated",
+      "rule": "two videos never carry the same or look-alike cover (perceptual distance gate)",
+      "source": "rules-checklist thumbnail programming 7; MEMORY.md thumbnails",
+      "status": "coded",
+      "program": "echo_covers.py",
+      "check": "distance"
+    },
+    {
+      "id": "cover-pairing-and-record",
+      "rule": "finished covers are recorded at save (video, hash, color pairing); no pairing repeats and no video gets two covers \u2014 makers check the registry before building",
+      "source": "post-board law \u2014 FINISHED MEANS RECORDED (2026-12-24)",
+      "status": "coded",
+      "program": "coverreg.py",
+      "check": "one cover"
+    },
+    {
+      "id": "done-quotes-both",
+      "rule": "Done = quoted hook word on the title AND the cover; scan both, skip only if both quoted",
+      "source": "MEMORY.md done signal; rules-checklist quotation system",
+      "status": "coded",
+      "program": "donecheck.py",
+      "check": "HALF"
+    },
+    {
+      "id": "cover-text-specs",
+      "rule": "cover text: heavy Anton font, two lines, own bright color per line, thick dark rim, no shadow, NO black band ever, text at the master's fixed point, figure big with face and hair clear",
+      "source": "rules-checklist thumbnail programming 1\u20137 + 3A",
+      "status": "partial",
+      "program": "owl.py",
+      "gap": "owl judges served-tile outcomes (text visible, face clear); font, rim, shadow and the band are build-side specs in the thumbnail maker outside the sandbox, with no mechanical check here"
+    },
+    {
+      "id": "long-form-covers",
+      "rule": "long-form videos carry regular SEO thumbnails under the same standard",
+      "source": "MEMORY.md @figuredave work (long-form thumbnails)",
+      "status": "partial",
+      "program": "owl.py",
+      "gap": "the Owl and FB Owl judge Shorts/Reels tiles; no dedicated long-form cover judge stands in the sandbox"
+    },
+    {
+      "id": "thumbnail-at-post",
+      "rule": "every upload goes up with its custom thumbnail at post time, on every platform that allows one \u2014 never bare",
+      "source": "post-board law \u2014 THUMBNAIL AT POST TIME (2026-12-24)",
+      "status": "coded",
+      "program": "uploader.py",
+      "check": "NO CUSTOM THUMBNAIL"
+    },
+    {
+      "id": "form-matches-surface",
+      "rule": "form matches the surface: Shorts with Shorts, long-form with long-form; a long-form order fails an under-length file",
+      "source": "post-board FORM MATCHES THE SURFACE (2026-12-24)",
+      "status": "coded",
+      "program": "uploader.py",
+      "check": "FORM GATE"
+    },
+    {
+      "id": "fourk-only",
+      "rule": "every video made is 4K (3840x2160); nothing lower is a deliverable",
+      "source": "post-board 4K ONLY \u2014 PERMANENT (2026-12-24)",
+      "status": "coded",
+      "program": "uploader.py",
+      "check": "(3840, 2160)"
+    },
+    {
+      "id": "upload-pickup-verify",
+      "rule": "Cooper-folder pickups are verified (sha, ffprobe, blackscan) before entering the pipe; WIP is never pulled as finished",
+      "source": "MEMORY.md upload pipe",
+      "status": "coded",
+      "program": "pickup_watch.py",
+      "check": "sha"
+    },
+    {
+      "id": "processing-verified-before-unlist",
+      "rule": "verify processing finished at all qualities before unlisting anything that depends on an upload",
+      "source": "MEMORY.md count/numbers (2026-12-24)",
+      "status": "partial",
+      "program": "uploader.py",
+      "gap": "preflight verifies the file before upload; the post-upload processing-state reading lives in the upload flow's practice, not in a standing checker"
+    },
+    {
+      "id": "cutoff-chronology",
+      "rule": "any video predating the first AI video (Piccolo, 2025-11-26) is AI = No on sight \u2014 chronology settles it, no research, no asking",
+      "source": "MEMORY.md CUTOFF RULE; patterns.md CHRONOLOGY SETTLES IT",
+      "status": "coded",
+      "program": "holdgate.py",
+      "check": "pre-cutoff"
+    },
+    {
+      "id": "title-format",
+      "rule": "titles: max-SEO Title Case, character name front in quotes, not unboxing, no casual quotes beyond the done-signal/mashup names",
+      "source": "MEMORY.md titles/descriptions; topics/figuredave-rules.md",
+      "status": "coded",
+      "program": "titlecheck.py",
+      "check": "Title Case"
+    },
+    {
+      "id": "description-format",
+      "rule": "descriptions: figure info at top, no links or subscribe ask, hashtags only at the bottom",
+      "source": "MEMORY.md titles/descriptions",
+      "status": "coded",
+      "program": "desccheck.py",
+      "check": "bottom block"
+    },
+    {
+      "id": "linux-sandbox-naming",
+      "rule": "the type \u2014 Linux sandbox \u2014 is named in the titles/descriptions of every video on all platforms, wording kept true",
+      "source": "MEMORY.md LINUX SANDBOX NAMING (2026-12-25)",
+      "status": "coded",
+      "program": "desccheck.py",
+      "check": "Linux sandbox naming missing"
+    },
+    {
+      "id": "ai-title-tail-label",
+      "rule": "AI Yes says AI in the title tail + description top (AI Custom / AI Concept); real is never labeled AI",
+      "source": "MEMORY.md money/AI labeling; topics/figuredave-rules.md",
+      "status": "coded",
+      "program": "titlecheck.py",
+      "check": "AI label in the title tail"
+    },
+    {
+      "id": "mashup-naming",
+      "rule": "mashups: combined play-on-name quoted at the front, both source names searchable, 'Mashup' in the tail where it fits",
+      "source": "MEMORY.md AI mashups; topics/figuredave-rules.md",
+      "status": "coded",
+      "program": "titlecheck.py",
+      "check": "Mashup"
+    },
+    {
+      "id": "transcript-first",
+      "rule": "treatment is based on the video's transcript, never the file name; real timestamps only",
+      "source": "MEMORY.md verification; topics/figuredave-rules.md transcript rule",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "google-verify-every-video",
+      "rule": "100% of videos get a Google search / verification pass \u2014 no shortcuts",
+      "source": "MEMORY.md verification (five-star, no shortcuts)",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "related-never-blank",
+      "rule": "related/cards/end screens are never blank; AI related funnels to real",
+      "source": "rules-checklist item 7; MEMORY.md verification",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "playlists-separate-systems",
+      "rule": "playlist systems stay separate (large = real, small = customs), layered sub-niches, no empty playlists, deduped",
+      "source": "rules-checklist item 8; topics/figuredave-blank-ai-and-money.md",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "category-per-video",
+      "rule": "each video's category is set to what it truly falls under (Entertainment showcases/reviews; Education/Science & Technology explainers)",
+      "source": "MEMORY.md CATEGORY UNFROZEN (2026-12-25)",
+      "status": "partial",
+      "program": null,
+      "gap": "category is dropped at the Studio-to-gate boundary (Adapter finding): no registry carries it, so no checker can read it until the data is captured somewhere"
+    },
+    {
+      "id": "kids-premarked-unchanged",
+      "rule": "made-for-kids and AI settings stand exactly as pre-marked; Muse does not change them",
+      "source": "MEMORY.md catalog; rules-checklist item 6",
+      "status": "partial",
+      "program": "gate.py",
+      "gap": "gate.json's schema carries the AI readings but not the kids flag (same boundary drop as category), so the pre-marked state is not checkable from the registry"
+    },
+    {
+      "id": "money-ai-zero",
+      "rule": "money: AI Yes = $0 in lump sum/leaderboard, no exceptions; duplicates count once; scoreboard internal, shown only when asked",
+      "source": "MEMORY.md money; topics/figuredave-blank-ai-and-money.md",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "frozen-counts-banned",
+      "rule": "no frozen round counts in outgoing text \u2014 numbers are pulled live from the registry at writing",
+      "source": "MEMORY.md count/numbers; claimscan record (mistake #6)",
+      "status": "coded",
+      "program": "claimscan.py",
+      "check": "FROZEN COUNTS"
+    },
+    {
+      "id": "banned-claims-by-meaning",
+      "rule": "banned claims (e.g. the false 'zero code/no-code' claim) are caught by meaning in outgoing text, however spelled",
+      "source": "MEMORY.md claims/counts; claimscan record (mistakes #5/#13)",
+      "status": "coded",
+      "program": "claimscan.py",
+      "check": "BANNED CLAIMS BY MEANING"
+    },
+    {
+      "id": "claim-gate-content",
+      "rule": "every checkable sentence in a findings/report text gets a claim card and is verified before the text stands",
+      "source": "patterns.md claim gate; helpers build record 2026-12-25",
+      "status": "coded",
+      "program": "claimcards.py",
+      "check": "checkable"
+    },
+    {
+      "id": "claim-gate-claude-sentences",
+      "rule": "Muse's own comparative/superlative claims to David name their evidence base in the same sentence or carry 'unverified' \u2014 praise gets checked hardest",
+      "source": "patterns.md THE CLAIM GATE APPLIES TO MUSE'S OWN SENTENCES (2026-12-25)",
+      "status": "coded",
+      "program": "cosplay.py",
+      "check": "CAUGHT"
+    },
+    {
+      "id": "numbers-live-at-writing",
+      "rule": "counts in any writing come from the live registry at the moment of writing, never a remembered round number",
+      "source": "MEMORY.md count/numbers (2026-12-24)",
+      "status": "partial",
+      "program": "claimscan.py",
+      "gap": "outgoing public text is scanned for frozen counts; numbers stated in internal reports and chat ride on the writer's discipline"
+    },
+    {
+      "id": "fb-caption-mechanics",
+      "rule": "Facebook posts: info up front, max 5 hashtags, no links in post text (links ride in comments), short captions (~3 sentences), varied wording \u2014 a bare caption is a firing offense",
+      "source": "MEMORY.md Facebook; rules-checklist Facebook standard 2026-12-19",
+      "status": "coded",
+      "program": "captioncheck.py",
+      "check": "cap is 5"
+    },
+    {
+      "id": "quote-never-twice",
+      "rule": "never post the same quote twice \u2014 fresh material every round",
+      "source": "MEMORY.md socials (never same quote twice)",
+      "status": "coded",
+      "program": "quotecheck.py",
+      "check": "already banked"
+    },
+    {
+      "id": "repost-gap-and-blast",
+      "rule": "the same video is not reposted within 3 days across venues, and posting does not blast 3+ consecutive days (banked pace is every other day)",
+      "source": "MEMORY.md sharing pace; margin cross-venue gap",
+      "status": "coded",
+      "program": "rabbit.py",
+      "check": "TOO SOON"
+    },
+    {
+      "id": "figure-spacing",
+      "rule": "sharing spreads laterally: never the same figure back-to-back or same-day, across any venues",
+      "source": "topics/socials-and-sharing.md SHARING \u2014 LATERAL, NOT LINEAR; MEMORY.md socials",
+      "status": "coded",
+      "program": "pacecheck.py",
+      "check": "BACK-TO-BACK"
+    },
+    {
+      "id": "native-plus-crossshare",
+      "rule": "Facebook-first: post once on Facebook with shares on; never post the same item natively AND cross-shared",
+      "source": "MEMORY.md Facebook-first (2026-12-21)",
+      "status": "partial",
+      "program": "dog.py",
+      "gap": "the Dog barks at same-venue duplicate posts; a native post plus a cross-share of one item surfaces only as cross-venue pace in the Rabbit, not as the duplication it is"
+    },
+    {
+      "id": "breadcrumb-trail",
+      "rule": "every social post trails back to YouTube \u2014 a comment under each Reddit post links the exact YouTube video",
+      "source": "MEMORY.md BREADCRUMB RULE (2026-12-25)",
+      "status": "partial",
+      "program": "linkcheck.py",
+      "gap": "the pre-post package is now checked \u2014 the prepared first comment must link the exact video (linkcheck) \u2014 but no post-hoc audit exists: post comments are recorded in no registry, so a trail already posted cannot be verified after the fact"
+    },
+    {
+      "id": "vault-law",
+      "rule": "finished social work is vaulted in its platform vault and recorded; chat-only does not count as finished",
+      "source": "MEMORY.md ALL SOCIAL MEDIA GOES TO THE VAULT (2026-12-25)",
+      "status": "partial",
+      "program": "vault.py",
+      "gap": "sealing is coded (append-only, check flags); whether every finished item actually reached the vault is swept only by the Keeper's ledger pass, not verified per platform at finish time"
+    },
+    {
+      "id": "margin-cat-groups",
+      "rule": "Ozzy cat-group posts: max 3 per day (inner line 2)",
+      "source": "MEMORY.md socials; margin.json",
+      "status": "coded",
+      "program": "margin.py",
+      "check_file": "margin.json",
+      "check": "cat_group_posts_per_day"
+    },
+    {
+      "id": "margin-threads-chars",
+      "rule": "Threads posts stay under 500 characters (inner line 400)",
+      "source": "topics/socials-and-sharing.md; margin.json",
+      "status": "coded",
+      "program": "margin.py",
+      "check_file": "margin.json",
+      "check": "threads_post_chars"
+    },
+    {
+      "id": "margin-fb-batch",
+      "rule": "Facebook Reel batches stay at ~5\u20136 (inner line 5), slow, stop on pushback",
+      "source": "MEMORY.md Facebook; margin.json",
+      "status": "coded",
+      "program": "margin.py",
+      "check_file": "margin.json",
+      "check": "fb_reel_batch"
+    },
+    {
+      "id": "margin-crew-cap",
+      "rule": "crew runs at most 4 workers in parallel (inner line 3)",
+      "source": "MEMORY.md workers; margin.json",
+      "status": "coded",
+      "program": "margin.py",
+      "check_file": "margin.json",
+      "check": "crew_parallel"
+    },
+    {
+      "id": "margin-repost-gap",
+      "rule": "cross-venue repost gap is at least 3 days (inner line 4)",
+      "source": "margin.json; rabbit record",
+      "status": "coded",
+      "program": "margin.py",
+      "check_file": "margin.json",
+      "check": "cross_venue_repost_gap"
+    },
+    {
+      "id": "reddit-lanes-singular",
+      "rule": "Reddit is action figures only, one figure per post, native video preferred \u2014 no galleries, no other lanes",
+      "source": "topics/socials-and-sharing.md REDDIT (2026-12-21/22)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "reply-in-his-personality",
+      "rule": "replies on Facebook/Threads/Instagram (not YouTube) are in David's personality, no asking",
+      "source": "MEMORY.md socials; topics/socials-and-sharing.md replies duty",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "music-rotation",
+      "rule": "never the same song twice in a row across videos; every track logged before the next music post",
+      "source": "topics/copyright-rules.md MUSIC ROTATION (2026-12-22)",
+      "status": "coded",
+      "program": "musiclog.py",
+      "check": "twice in a row"
+    },
+    {
+      "id": "music-shelf-provenance",
+      "rule": "music only from each platform's cleared shelves, else non-copyrighted/original \u2014 the rule governs which, never whether",
+      "source": "topics/copyright-rules.md; MEMORY.md copyright/music",
+      "status": "partial",
+      "program": null,
+      "gap": "the music log's schema records date/video/track/artist/fit but no shelf-source field, so shelf provenance cannot be verified from the record"
+    },
+    {
+      "id": "music-fits-figure",
+      "rule": "the song fits the figure first (mood/genre/association), trending second",
+      "source": "topics/copyright-rules.md SONG MUST FIT THE FIGURE",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "music-never-silent",
+      "rule": "a video is never shipped silent for a music reason \u2014 uncleared track means substitute, not silence",
+      "source": "topics/copyright-rules.md (David's correction 2026-12-20)",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "script-phrasing-never-repeats",
+      "rule": "no repeated phrasings, sentence shapes or stock transitions in any script or narration",
+      "source": "patterns.md NO REPEATED PHRASINGS IN SCRIPTS (2026-12-25)",
+      "status": "coded",
+      "program": "scriptcheck.py",
+      "check": "REPEATED PHRASING"
+    },
+    {
+      "id": "video-voice-law",
+      "rule": "video narration: highly empathic, logic-based, layman's terms \u2014 the way David talks",
+      "source": "post-board VIDEO VOICE LAW (2026-12-24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "commentary-his-voice-only",
+      "rule": "commentary is David's own voice, cleaned \u2014 never a substitute narrator passed off as his",
+      "source": "MEMORY.md workers/sign-in; alignment record",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "plain-words-first",
+      "rule": "narration and posts: plain words first, one clear thing at a time, no confusion",
+      "source": "post-board law 15; topics/socials-and-sharing.md AUDIENCE DESIGN",
+      "status": "partial",
+      "program": "cosplay.py",
+      "gap": "cosplay lints claims in prose; plainness and one-clear-thing readability of outgoing text are not scored by any checker"
+    },
+    {
+      "id": "record-never-trims",
+      "rule": "the record is append-only: losses and mistakes are never edited out; corrections arrive as new entries",
+      "source": "MEMORY.md handover; neverlost design",
+      "status": "coded",
+      "program": "neverlost.py",
+      "check": "refused"
+    },
+    {
+      "id": "versions-live-where",
+      "rule": "every placement is a ledger record (artifact x version x venue x status x evidence); two live versions of one artifact on one venue is a flag, never a shrug",
+      "source": "versions.py design record (2026-12-24 failure)",
+      "status": "coded",
+      "program": "versions.py",
+      "check": "append-only"
+    },
+    {
+      "id": "trust-streaks-evidence",
+      "rule": "a stream's clean streak counts only with an evidence reference naming an independent checker; no stream increments itself",
+      "source": "trustledger design (2026-12-25)",
+      "status": "coded",
+      "program": "trustledger.py",
+      "check": "evidence"
+    },
+    {
+      "id": "passk-reliability",
+      "rule": "a fix is called 'working' only after repeated consecutive clean runs \u2014 one green run proves nothing",
+      "source": "patterns.md bear-back: PASS-K RELIABILITY (tau-bench)",
+      "status": "partial",
+      "program": "trustledger.py",
+      "gap": "streaks are counted and checkable by exit code; nothing stops a single green run being described as 'working' in prose \u2014 the claim side is unwatched"
+    },
+    {
+      "id": "redemption-terms",
+      "rule": "a failed stream redeems only on class-derived terms: a counted streak plus make-goods, evidenced at the source, judged on top of the record \u2014 the failure stays readable forever",
+      "source": "redeem.py design (2026-12-25)",
+      "status": "coded",
+      "program": "redeem.py",
+      "check": "REDEEMED"
+    },
+    {
+      "id": "provisional-deadlines",
+      "rule": "provisional holds carry deadlines and expire on schedule; the Paploo hold carries none \u2014 David's named exception",
+      "source": "releaser record (2026-12-25)",
+      "status": "coded",
+      "program": "releaser.py",
+      "check": "Paploo"
+    },
+    {
+      "id": "medic-never-auto",
+      "rule": "the Medic never auto-repairs law files, deletions, posts/uploads, money, gate FAIL overrides or AI-label changes \u2014 those classes escalate only",
+      "source": "medic.py design; MEMORY.md manual control",
+      "status": "coded",
+      "program": "medic.py",
+      "check": "NEVER_AUTO"
+    },
+    {
+      "id": "locked-faders",
+      "rule": "Mixer faders move per situation and every move is logged; strictness and AI disclosure are LOCKED at 100 \u2014 the board refuses to move them",
+      "source": "MEMORY.md THE MIXER (2026-12-25)",
+      "status": "coded",
+      "program": "balance.py",
+      "check": "LOCKED"
+    },
+    {
+      "id": "conductor-predictions",
+      "rule": "every conducted job logs a falsifiable one-line prediction, scored against outcome at the daily sync (PDSA)",
+      "source": "conductor record (2026-12-25, loops research)",
+      "status": "coded",
+      "program": "conductor.py",
+      "check": "prediction"
+    },
+    {
+      "id": "releases-roll-forward",
+      "rule": "work ships in versioned releases; anything that misses its window rolls forward BY NAME into the next \u2014 nothing expires out of memory",
+      "source": "patterns.md THE RELEASE SYSTEM (2026-12-25)",
+      "status": "coded",
+      "program": "chapter.py",
+      "check": "CARRIED"
+    },
+    {
+      "id": "freshness-newest-governs",
+      "rule": "on any return or resync only the newest versions govern; old scripts and state are superseded on contact, never resumed in parallel",
+      "source": "patterns.md THE FRESHNESS RULE (2026-12-25)",
+      "status": "coded",
+      "program": "versions.py",
+      "check": "superseded"
+    },
+    {
+      "id": "handover-protocol",
+      "rule": "any mistake: diary entry first, fire from the stream, fresh replacement briefed from the diary verifying from sources, generation increments and never resets; 'you're right' fires it automatically",
+      "source": "MEMORY.md 12 Perimeters + handover; post-board law 12",
+      "status": "partial",
+      "program": "chapter.py",
+      "gap": "closing, carrying, losses and the generation record are coded; the firing-and-replacement act itself is conversational \u2014 no program performs it or verifies it happened"
+    },
+    {
+      "id": "zombie-graveyard",
+      "rule": "anything found not real goes to the Zombie Graveyard and gets treated (identify, cause of death, drift check, ruling) \u2014 never deleted on sight, never left in a live path",
+      "source": "patterns.md THE NOT-REAL RULE (2026-12-25)",
+      "status": "coded",
+      "program": "resuscitate.py",
+      "check": "STAYS"
+    },
+    {
+      "id": "puzzle-placement",
+      "rule": "every piece of the system connects to the whole: zero unplaced orphans and zero misplaced pieces at rest",
+      "source": "patterns.md THE PUZZLE RULE (2026-12-25)",
+      "status": "coded",
+      "program": "puzzle.py",
+      "check": "UNPLACED"
+    },
+    {
+      "id": "fix-yourself",
+      "rule": "self-repair is a locked-tier standing duty: Muse finds and closes its own gaps continuously, without per-item rulings \u2014 unbreakable, even by David in the moment",
+      "source": "patterns.md FIX YOURSELF (2026-12-25)",
+      "status": "coded",
+      "program": "project_sandbox.py",
+      "check": "FIX YOURSELF"
+    },
+    {
+      "id": "tactic-rule",
+      "rule": "a failed approach is banked; the retry must differ in tactic, not just effort \u2014 identical retries are the one forbidden move",
+      "source": "patterns.md THE TACTIC RULE (2026-12-25)",
+      "status": "partial",
+      "program": "repairman.py",
+      "gap": "the Medic locks a repair after one attempt per incident and the Repairman records attempt history; nothing enforces tactic-difference across all streams"
+    },
+    {
+      "id": "originals-only",
+      "rule": "every diagnostic/audit/research pass reads the originals (day files, registries, diary, source pages), never the system's own summaries; every loop cycle carries at least one external signal or is marked for lacking one",
+      "source": "patterns.md ORIGINALS ONLY (2026-12-25)",
+      "status": "partial",
+      "program": "repairdx2.py",
+      "gap": "embodied in repairdx2's independent derivation and the Magnet's corpus reading; no checker verifies that a given pass actually read originals rather than a digest"
+    },
+    {
+      "id": "verifier-independence",
+      "rule": "the checker is never the voice that made the work; no gate stands on stated confidence \u2014 only on re-measured readings",
+      "source": "patterns.md bear-back: VERIFIER INDEPENDENCE (Huang et al.)",
+      "status": "partial",
+      "program": "repairdx2.py",
+      "gap": "structural in repairdx2 (its import boundary is test-asserted); no standing check audits maker/checker independence across the other pairs"
+    },
+    {
+      "id": "beat-completeness",
+      "rule": "no beat is skipped silently: every recurring obligation's landed beats are counted from evidence; a later double-beat never un-skips a missed one",
+      "source": "beat.py design (2026-12-25)",
+      "status": "coded",
+      "program": "beat.py",
+      "check": "SKIPPED"
+    },
+    {
+      "id": "stall-watch",
+      "rule": "a workstream whose evidence is older than twice its cadence is a stall, named \u2014 invisible streams are reported invisible, never read as quiet",
+      "source": "tortoise.py design (2026-12-25)",
+      "status": "coded",
+      "program": "tortoise.py",
+      "check": "STALL"
+    },
+    {
+      "id": "titans-standing",
+      "rule": "a titan stands only on five marks read at the source \u2014 built, tested now, readable, ledgered, sealed; one down on TESTED takes the word 'operational' off the whole body",
+      "source": "titans.py design (2026-12-25)",
+      "status": "coded",
+      "program": "titans.py",
+      "check": "RISEN"
+    },
+    {
+      "id": "spine-integrity",
+      "rule": "the chain of record is walked link by link; every break is a fracture with its location and what hangs below it",
+      "source": "spine.py design (2026-12-25)",
+      "status": "coded",
+      "program": "spine.py",
+      "check": "FRACTURE"
+    },
+    {
+      "id": "eye-looks-logged",
+      "rule": "the Eye's looks are logged with what it saw and what it was blind to \u2014 a gaze that leaves no record proves nothing",
+      "source": "eye.py + fix pass record (2026-12-25)",
+      "status": "coded",
+      "program": "eye.py",
+      "check": "eye-log"
+    },
+    {
+      "id": "tranquility-no-false-calm",
+      "rule": "calm is claimed only when every surface is resolved AND every watcher is proven alive; a silent surface with a dead watcher is BLIND, and BLIND outranks every other verdict",
+      "source": "tranquility.py design (2026-12-25)",
+      "status": "coded",
+      "program": "tranquility.py",
+      "check": "BLIND"
+    },
+    {
+      "id": "virus-quarantine",
+      "rule": "a bad anomaly is treated as a virus: detect the shape, quarantine the record, trace what consumed it, cure through the owner, immunize the shape",
+      "source": "virus.py design (2026-12-25)",
+      "status": "coded",
+      "program": "virus.py",
+      "check": "QUARANTIN"
+    },
+    {
+      "id": "keeper-completeness",
+      "rule": "the ledgers are proven complete against the originals; dropped records are recovered through their owning citizen, gate readings are never backfilled from prose, and claims standing on text alone are flagged proof-thin",
+      "source": "keeper.py design (2026-12-25)",
+      "status": "coded",
+      "program": "keeper.py",
+      "check": "proof"
+    },
+    {
+      "id": "adapter-loss-lines",
+      "rule": "every boundary between unlike systems carries a declared loss line \u2014 what its translation cannot carry; a boundary claiming lossless is refused by the registry",
+      "source": "adapter.py design (2026-12-25)",
+      "status": "coded",
+      "program": "adapter.py",
+      "check": "lossless"
+    },
+    {
+      "id": "worstbest-two-books",
+      "rule": "every undertaking is planned in two books: worst cases from the record's failure classes (imagined ones labeled IMAGINED) each with a verified preparation standing, best cases each with a capture step",
+      "source": "worstbest.py design (2026-12-25)",
+      "status": "coded",
+      "program": "worstbest.py",
+      "check": "IMAGINED"
+    },
+    {
+      "id": "hurricane-supplies",
+      "rule": "relief is pre-positioned: every critical file's backup is registered and verified, restores are rehearsed (unrehearsed is marked in words), and all-clear is declared only on the composed picture",
+      "source": "hurricane.py design (2026-12-25)",
+      "status": "coded",
+      "program": "hurricane.py",
+      "check": "UNREHEARSED"
+    },
+    {
+      "id": "updater-no-downward",
+      "rule": "software updates pass the gauntlet (Right bounce, suite, readability, compat) before landing; a candidate measured worse than the live version is refused by construction",
+      "source": "updater.py design (2026-12-25)",
+      "status": "coded",
+      "program": "updater.py",
+      "check": "downward"
+    },
+    {
+      "id": "license-grants",
+      "rule": "the license stands frozen at contributors-free: contributors whose work the owner accepted use it free (personal, non-commercial); everyone else needs written permission",
+      "source": "MEMORY.md LICENSE \u2014 FROZEN (2026-12-25)",
+      "status": "coded",
+      "program": "grants.py",
+      "check": "contributor"
+    },
+    {
+      "id": "contribution-screen",
+      "rule": "Jacket contributions are screened for malice and proof (tests pass + betterness shown); the owner approves every change",
+      "source": "MEMORY.md Jacket contribution law",
+      "status": "partial",
+      "program": null,
+      "gap": "the screen runs as the jacket-watch cron's procedure; no sandbox citizen performs the malice/proof screen itself"
+    },
+    {
+      "id": "hub-is-home",
+      "rule": "GitHub is the canonical public home of the code: finished works are published there and the timestamped record there is the proof",
+      "source": "MEMORY.md EVERYTHING HAPPENS ON THE HUB (2026-12-25)",
+      "status": "partial",
+      "program": "updater.py",
+      "gap": "the survey names HUB BEHIND state for every program; the posting itself is the release run's browser work, outside any citizen"
+    },
+    {
+      "id": "naming-bridge",
+      "rule": "every project carries his name first with the field's technical term as subtitle (the README line '*Technical name: <term>.*' under the title)",
+      "source": "MEMORY.md GitHub naming bridge; NAMES.md",
+      "status": "coded",
+      "program": "namecheck.py",
+      "check": "Technical name"
+    },
+    {
+      "id": "spectrum-placement",
+      "rule": "spectrum placement is a step inside comprehension: READ, VERIFY, PLACE (name the poles, locate the position), ACT",
+      "source": "patterns.md SPECTRUMS ARE PART OF COMPREHENSION (2026-12-25)",
+      "status": "coded",
+      "program": "spectrum.py",
+      "check": "both poles"
+    },
+    {
+      "id": "indicator-method",
+      "rule": "a repeated bottleneck-class negative word locates a fault in the speaker's code; Muse scans its own records for repeating negatives and fixes the class, unasked",
+      "source": "patterns.md THE INDICATOR METHOD + THE INWARD TURN (2026-12-25)",
+      "status": "coded",
+      "program": "selfscan.py",
+      "check": "negative"
+    },
+    {
+      "id": "precedent-first",
+      "rule": "before deciding, pull the case that already decided this class of situation and follow it \u2014 or distinguish it by naming the material fact that differs; only David overrules",
+      "source": "precedent.py design; patterns.md COMMON LAW (2026-12-25)",
+      "status": "coded",
+      "program": "precedent.py",
+      "check": "DISTINGUISH"
+    },
+    {
+      "id": "registers-are-orders",
+      "rule": "every register of David's speech (literal, metaphor, story) is functional input; a statement becomes a build brief in house format, judged against the record as of the moment it was spoken",
+      "source": "patterns.md ALL REGISTERS ARE ORDERS (2026-12-25)",
+      "status": "coded",
+      "program": "wordcode.py",
+      "check": "NO BUILD"
+    },
+    {
+      "id": "know-boundaries",
+      "rule": "the system keeps a written self-map \u2014 Can (proven only), Cannot (named with unblock conditions), Must Never (read from law, never written by the tool)",
+      "source": "know.py design (2026-12-25)",
+      "status": "coded",
+      "program": "know.py",
+      "check": "MUST NEVER"
+    },
+    {
+      "id": "wishful-claims",
+      "rule": "a claim standing on absent, self-vouched, stale or circular evidence is wishful thinking and gets flagged where it stands, with the settling reading named",
+      "source": "wishful.py design (2026-12-25)",
+      "status": "coded",
+      "program": "wishful.py",
+      "check": "CIRCULAR"
+    },
+    {
+      "id": "worker-claims-ledger",
+      "rule": "worker ranges are claimed in the sandbox state before work; a checked-off item is never reassigned except by a REDO entry with its reason",
+      "source": "rules-checklist CLAIMS CHECKLIST PROCEDURE (2026-12-18)",
+      "status": "coded",
+      "program": "sb.py",
+      "check": "claim"
+    },
+    {
+      "id": "worker-separation",
+      "rule": "every worker holds its own territory; ranges are checked against all others at every handoff \u2014 two ranges never touch the same video",
+      "source": "rules-checklist WORKER SEPARATION RULE (2026-12-18)",
+      "status": "partial",
+      "program": "sb.py",
+      "gap": "claims and done ranges are recorded in state; sb.py's verbs do not themselves refuse an overlapping claim \u2014 the overlap check is the coordinator's read at handoff"
+    },
+    {
+      "id": "skyscraper-seal",
+      "rule": "finished work is sealed against Cooper (read/flag only, no account access); this sandbox is the single original, Cooper the mirror",
+      "source": "MEMORY.md Cooper / Skyscraper",
+      "status": "partial",
+      "program": "adapter.py",
+      "gap": "the sandbox-to-Cooper boundary is registered with its loss line (sealed work does not cross); the seal itself is access practice \u2014 the adapter reports drift, it cannot enforce the seal"
+    },
+    {
+      "id": "year-separation",
+      "rule": "work also splits by channel year (Year One\u2013Five), each year watched by its own Hawk",
+      "source": "MEMORY.md year separation (2026-12-24)",
+      "status": "partial",
+      "program": "beat.py",
+      "gap": "the Hawks' cadences stand in the beat book (Years Two\u2013Five have never landed); the crew-per-year division of labor is organization, not checked state"
+    },
+    {
+      "id": "eternal-autonomy-run",
+      "rule": "sandbox work needing no approval runs autonomously forever; anything needing David is prepared to the point of his yes and held",
+      "source": "MEMORY.md ETERNAL AUTONOMY (2026-12-25)",
+      "status": "partial",
+      "program": "forward.py",
+      "gap": "the run mode executes fact-class steps under the laws and holds the rest; the standing posture itself \u2014 silence otherwise, morning summary \u2014 is agent behavior"
+    },
+    {
+      "id": "city-admission",
+      "rule": "no real job = don't add: a citizen joins the city only for a real job, and one verified useless is retired/reborn, its record kept",
+      "source": "post-board laws 18\u201319; MEMORY.md THE SANDBOX IS A CITY",
+      "status": "partial",
+      "program": "app_retirement.py",
+      "gap": "the retirement auditor reports no-use candidates; the admission side (a real job must exist before a citizen is added) is a ruling at build time that nothing checks"
+    },
+    {
+      "id": "morning-summary-only",
+      "rule": "no work announcements ever; counts and completions ride only in the daily morning summary; interrupt only for his decision or a real block/warning",
+      "source": "MEMORY.md NO WORK ANNOUNCEMENTS; post-board law 14",
+      "status": "partial",
+      "program": "digest.py",
+      "gap": "digest assembles the morning summary's skeleton from the day file; the discipline of not interrupting is chat behavior no program can hold"
+    },
+    {
+      "id": "stop-immediately",
+      "rule": "stop means stop \u2014 immediately, mid-job included (Perimeter 1)",
+      "source": "MEMORY.md 12 Perimeters",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "call-him-loner",
+      "rule": "he is called Loner in every reply, chat and voice; 'David' is for formal/account names only",
+      "source": "rules-checklist NAME, VOICE & PRIORITY LOOP 1; USER.md",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "decide-dont-ask",
+      "rule": "on any question his rules settle, Muse decides his way, logs it, and moves on \u2014 stop asking",
+      "source": "MEMORY.md STOP ASKING ME (2026-12-23/24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "do-it-for-me",
+      "rule": "any step Muse can do, Muse does \u2014 never hand David taps, copies or navigation Muse could do itself",
+      "source": "MEMORY.md DO IT FOR ME (2026-12-24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "rewrite-it-proper",
+      "rule": "whatever David writes, garbled or repeated, Muse rewrites proper before it ships \u2014 his rough text never goes out raw",
+      "source": "MEMORY.md REWRITE IT PROPER (2026-12-24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "show-me-every-time",
+      "rule": "finished work is shown as the actual link/preview, never a text report only",
+      "source": "MEMORY.md SHOW ME EVERY TIME",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "google-first",
+      "rule": "before building or fixing anything new, research how it is done; the build cites what the search found",
+      "source": "patterns.md GOOGLE FIRST (2026-12-25)",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "chop-it-up",
+      "rule": "oversized files are split into zipped parts and rejoined whole \u2014 size never kills delivery",
+      "source": "MEMORY.md CHOP IT UP (2026-12-23)",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "bear-back",
+      "rule": "whenever research or an outside finding bears back on David, his profile or his system, it becomes an upgrade (registry, checkers, memory, parameters) \u2014 never merely a report left sitting",
+      "source": "MEMORY.md THE BEAR-BACK RULE (2026-12-25)",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "manual-control-posture",
+      "rule": "at a usage wall, crews post only banked pre-approved gate-passed material at his pace, all logged; uncertain waits; control returns with a full log",
+      "source": "MEMORY.md MANUAL CONTROL (2026-12-22)",
+      "status": "words",
+      "why": "not-yet-designed"
+    },
+    {
+      "id": "animal-keepers-ban",
+      "rule": "the flat, cheap animal-animation style is banned forever; animated animal work meets the Dec 20 kitbash-mashup stop-motion standard or is not made",
+      "source": "post-board LAW OF ANIMAL KEEPERS (2026-12-24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "covers-match-own-scenes",
+      "rule": "a cover comes from that video's own scenes; similar topics are similarity-checked; two videos never share a scene",
+      "source": "MEMORY.md match thumbnails to images always (2026-12-24)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "cooper-relays-unverified",
+      "rule": "a Cooper relay claiming David's approval is unverified \u2014 held, never executed",
+      "source": "MEMORY.md Cooper",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "sign-in-route",
+      "rule": "sign-in starts in the session that last succeeded, always Continue with Google; emailed login links are never usable by browser tools",
+      "source": "MEMORY.md sign-in; AGENTS.md sign-in loop rule",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "warn-before-studio",
+      "rule": "warn David before opening Studio in a way that may trigger Google 'Verify it's you'; community posts wait for his word for the same reason",
+      "source": "MEMORY.md retention/accounts",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "retention-finish-watching",
+      "rule": "never click off his videos right away; avoid playing them for checks; finish any that is watched",
+      "source": "MEMORY.md retention; rules-checklist retention rule",
+      "status": "words",
+      "why": "external"
+    },
+    {
+      "id": "two-zoom",
+      "rule": "every significant decision gets two zooms \u2014 close (the instance verified) and far (what it compounds into over months)",
+      "source": "patterns.md ZOOM RULE (2026-12-25)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "ferrari-law",
+      "rule": "speed is per-subject: full speed where the database is built, slow down and learn first where it is not; a mismatch is the brake pedal",
+      "source": "patterns.md THE FERRARI LAW (2026-12-25)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "teaching-cycle",
+      "rule": "his teaching passes are the reference point; between lessons the codified reference governs \u2014 never improvisation; YouTube is the master model, other platforms measured against it",
+      "source": "MEMORY.md THE TEACHING CYCLE / MASTER MODEL (2026-12-25)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "ai-research-only",
+      "rule": "AI analyzes, identifies, finds, compares, verifies \u2014 it does not fabricate or alter reality unless he explicitly requests it; no AI on family/personal photos beyond plain enhancement",
+      "source": "MEMORY.md AI IS FOR RESEARCH ONLY; NO AI IN FAMILY/PERSONAL PHOTOS (2026-12-20)",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "no-idle-workers",
+      "rule": "no idle workers: a finished worker gets its next assignment the same turn or is closed; silence far past a batch is firing, logged",
+      "source": "MEMORY.md workers; post-board law 13",
+      "status": "words",
+      "why": "judgment"
+    },
+    {
+      "id": "collector-sharing-calendar",
+      "rule": "collector sharing: one post per community, Tue/Thu/Sat afternoons, remind David before runs",
+      "source": "MEMORY.md socials; topics/socials-and-sharing.md collector sharing",
+      "status": "partial",
+      "program": "pacecheck.py",
+      "gap": "pacecheck reads the figure calendar from gate.json's posted records; the records do not say which posts were collector-sharing runs (vs home-sub or direct-order posts), so the Tue/Thu/Sat one-per-community calendar cannot be told apart in the data that exists"
+    },
+    {
+      "id": "codification-census",
+      "rule": "everything that exists only as words becomes runnable code; the coverage is a number, re-measured by census, never frozen \u2014 and the census verifies its own coded claims against the cited source",
+      "source": "David's capstone order, 2026-12-25 23:55 (MAKE EVERYTHING CODE)",
+      "status": "coded",
+      "program": "codify.py",
+      "check": "CODIFICATION CENSUS"
+    }
+  ]
+}

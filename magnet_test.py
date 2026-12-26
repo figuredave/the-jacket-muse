@@ -158,10 +158,18 @@ def test_graveyard_classes():
         finally:
             magnet.graveyard_roots = original_roots
             magnet.live_program_names = original_live
-        assert any("widget.py" in rel for rel, _w in census["SEALED"]), census
-        assert any("widget.py" in rel for rel, _w in census["RISEN RISK"]), census
-        assert any("notes.txt" in rel for rel, _w in census["TRUE DEAD"]), census
-    return "graveyard: sealed backup SEALED, loose superseded copy RISEN RISK, inert file TRUE DEAD"
+        assert any("widget.py" in rel for rel, _w, _c in census["SEALED"]), census
+        assert any("widget.py" in rel for rel, _w, _c in census["RISEN RISK"]), census
+        assert any("notes.txt" in rel for rel, _w, _c in census["TRUE DEAD"]), census
+        codes = {rel: code for klass in census.values() for rel, _w, code in klass}
+        assert any("widget.py" in rel and code == "sealed-with-successor"
+                   for rel, code in codes.items() if "backups" in rel), codes
+        assert any(code == "under-investigation" for rel, code in codes.items()
+                   if "loose" in rel and rel.endswith("widget.py")), codes
+        assert any(code == "not-in-any-run-path" for rel, code in codes.items()
+                   if rel.endswith("notes.txt")), codes
+        assert all(code in magnet.JUSTIFICATION_CODES for code in codes.values())
+    return "graveyard: sealed SEALED, loose copy RISEN RISK, inert TRUE DEAD — each with its justification code"
 
 
 def test_absence_claims():
@@ -176,27 +184,34 @@ def test_absence_claims():
     return "absence claim without a named searched scope is UNSUPPORTED"
 
 
+def run_forge(folder, rule_text):
+    """Forge a one-file rules corpus into a temp forge directory.
+    Returns (forge_dir, captured_output)."""
+    forge_dir = os.path.join(folder, "forge")
+    rule = write_file(folder, "rules.md", rule_text)
+    nodes = magnet.parse_nodes("rules.md", rule, "registry", "social")
+    matches = magnet.match_nodes(nodes)
+    original_forge = magnet.FORGE_DIR
+    magnet.FORGE_DIR = forge_dir
+    buffer = io.StringIO()
+    try:
+        with redirect_stdout(buffer):
+            magnet.forge(nodes, matches)
+    finally:
+        magnet.FORGE_DIR = original_forge
+    return forge_dir, buffer.getvalue()
+
+
 def test_forge_both_classes():
     with tempfile.TemporaryDirectory() as folder:
-        forge_dir = os.path.join(folder, "forge")
-        rule = write_file(folder, "rules.md",
-                          "# RULES\n\n## CAPTION RULE\n"
-                          "- **Captions**: never ship bare captions on any "
-                          "post; every caption carries its facts up front.\n"
-                          "\n## LAW FILE EDIT\n"
-                          "- **Law file edit**: the memory.md law file must be "
-                          "edited whenever a ruling changes anywhere.\n")
-        nodes = magnet.parse_nodes("rules.md", rule, "registry", "social")
-        matches = magnet.match_nodes(nodes)
-        original_forge = magnet.FORGE_DIR
-        magnet.FORGE_DIR = forge_dir
-        buffer = io.StringIO()
-        try:
-            with redirect_stdout(buffer):
-                magnet.forge(nodes, matches)
-        finally:
-            magnet.FORGE_DIR = original_forge
-        output = buffer.getvalue()
+        forge_dir, output = run_forge(
+            folder,
+            "# RULES\n\n## CAPTION RULE\n"
+            "- **Captions**: never ship bare captions on any "
+            "post; every caption carries its facts up front.\n"
+            "\n## LAW FILE EDIT\n"
+            "- **Law file edit**: the memory.md law file must be "
+            "edited whenever a ruling changes anywhere.\n")
         assert "FORGED-TESTED" in output, output
         assert "NOT-FORGEABLE" in output, output
         proposals = [name for name in os.listdir(forge_dir) if name.startswith("PROPOSAL-")]
@@ -206,6 +221,57 @@ def test_forge_both_classes():
             brief = json.load(handle)
         assert "forged_from_precedents" in brief and "reference" in brief["source"] or brief["source"]
     return "forge: checker class forged+tested in staging; governance class proposal-only"
+
+
+def test_source_path_routing():
+    home = magnet.HOME
+    assert magnet.source_path("sandbox/gate.json") == \
+        os.path.join(home, "workspace", "sandbox/gate.json")
+    assert magnet.source_path("goals/figuredave/state.json") == \
+        os.path.join(home, "workspace", "goals/figuredave/state.json")
+    assert magnet.source_path("memory/2026-12-25.md") == \
+        os.path.join(home, "memory/2026-12-25.md")
+    assert magnet.source_path("MEMORY.md") == os.path.join(home, "MEMORY.md")
+    return "source_path routes sandbox/ and goals/ into the workspace " \
+           "and everything else to the home root"
+
+
+def test_parse_nodes_default_mode():
+    with tempfile.TemporaryDirectory() as folder:
+        path = write_file(folder, "modes.md",
+                          "# TITLE\n\n## FIRST SECTION\n"
+                          "- **Alpha rule**: text one.\n"
+                          "- **Beta rule**: text two.\n")
+        default_names = [node["name"] for node in
+                         magnet.parse_nodes("modes.md", path,
+                                            "registry", "system")]
+        assert "Alpha rule" in default_names, default_names
+        assert "Beta rule" in default_names, default_names
+        section_names = [node["name"] for node in
+                         magnet.parse_nodes("modes.md", path,
+                                            "registry", "system",
+                                            sections=True)]
+        assert section_names == ["FIRST SECTION"], section_names
+    return "parse_nodes defaults to bullet mode; sections mode is " \
+           "opt-in and takes the whole section as one node"
+
+
+def test_forged_test_decodes_output():
+    with tempfile.TemporaryDirectory() as folder:
+        forge_dir, _output = run_forge(
+            folder,
+            "# RULES\n\n## KETTLE RULE\n"
+            "- **Kettle watch**: never leave a kettle whistling on "
+            "the stove unattended at night.\n")
+        forged = [name for name in os.listdir(forge_dir)
+                  if name.endswith("_test.py")]
+        assert forged, os.listdir(forge_dir)
+        with open(os.path.join(forge_dir, forged[0])) as handle:
+            generated = handle.read()
+        assert "capture_output=True, text=True" in generated, generated
+    return "the forged test harness captures checker output as text " \
+           "(the capture_output=True, text=True call pinned in the " \
+           "generated artifact)"
 
 
 def test_hunt_finds_shared_phrase():
@@ -245,12 +311,210 @@ def test_spectrum_recorded_parse():
 
 
 
+def mini_index():
+    return {"lines": [("sandbox/code-inventory.md", 9,
+                       "| magnet.py — the magnet: pattern-recognition matching engine |"),
+                      ("sandbox/patterns.md", 40,
+                       "- **Never-twice**: never ship the same quote twice, ever.")],
+            "programs": {"magnet": "/mini/magnet.py"},
+            "venues": ["youtube", "reddit"]}
+
+
+def mini_statement(text, context=None, file="memory/2026-12-25.md", line=7):
+    return {"text": text, "file": file, "line": line,
+            "context": context or ("David: \"" + text + "\""), "seen": 1}
+
+
+def test_double_built_layer():
+    statement = mini_statement(
+        "Figure out a connections code — build me a magnet that draws it all together.")
+    klass, layers, built = magnet.classify_statement(statement, mini_index())
+    assert klass == "ALREADY BUILT", (klass, layers)
+    layer, (artifact, _how) = built
+    assert layer["kind"] == "metaphor" and "magnet" in artifact, built
+    return "statement with a built second layer: ALREADY BUILT, artifact named"
+
+
+def test_double_unbuilt_layer():
+    statement = mini_statement(
+        "Never let a helper answer you from a summary again — check the thing itself.")
+    klass, layers, built = magnet.classify_statement(statement, mini_index())
+    assert klass == "NOT BUILT", (klass, layers, built)
+    assert layers and layers[0]["kind"] == "rule"
+    assert "codify" in layers[0]["implies"]
+    return "statement with an unbuilt second layer: NOT BUILT candidate with its implied code"
+
+
+def test_double_single_layer():
+    statement = mini_statement("The video you just released is all wrong.")
+    klass, layers, built = magnet.classify_statement(statement, mini_index())
+    assert klass == "SINGLE LAYER" and not layers and built is None, (klass, layers)
+    return "plain statement with no second layer: SINGLE LAYER"
+
+
+def test_double_resemblance_trap():
+    statement = mini_statement(
+        "The review moves kind of like a mime, following the music around the room.")
+    klass, layers, built = magnet.classify_statement(statement, mini_index())
+    assert klass == "RESEMBLANCE ONLY", (klass, layers)
+    assert not layers, "figurative colour must never reach the candidate list"
+    return "resemblance-only trap: figurative language kept out of the candidates"
+
+
+def test_double_harvest_attribution():
+    with tempfile.TemporaryDirectory() as folder:
+        day = write_file(folder, "day.md",
+                         "- 00:48 EST — owl patrol: tile read: \"JUGGERNAUT | ACTION FIGURE\"\n"
+                         "- David: \"Thirty minutes I do not trust the summaries anymore.\"\n"
+                         "- a note about \"Beloved Action Figures\" with no speaker named\n")
+        statements, missing = magnet.harvest_statements([("memory/day.md", day)])
+        assert not missing
+        texts = [row["text"] for row in statements]
+        assert texts == ["Thirty minutes I do not trust the summaries anymore."], texts
+        assert statements[0]["line"] == 2
+    return "harvest: only David-attributed quotes are taken; tile reads and unattributed quotes skipped"
+
+
+def bare_node(name, domain, text, precedent=False, kind="registry", line=1):
+    return {"name": name, "domain": domain, "precedent": precedent,
+            "file": "x.md", "line": line, "kind": kind, "text": text}
+
+
+def test_minimum_support():
+    two = {"verify-at-source": [(bare_node("A", "system", ""), "e"),
+                                (bare_node("B", "channel", ""), "e")]}
+    patterns, candidates, support = magnet.classify_mechanisms(two)
+    assert not patterns and "verify-at-source" in candidates, support
+    assert len(support["verify-at-source"]) == 2
+    three = {"verify-at-source": [(bare_node("A", "system", ""), "e"),
+                                  (bare_node("B", "channel", ""), "e"),
+                                  (bare_node("C", "social", ""), "e")]}
+    patterns, candidates, _s = magnet.classify_mechanisms(three)
+    assert "verify-at-source" in patterns and not candidates
+    edges, _h = magnet.build_edges(three)
+    assert edges and all(edge["status"] == "PATTERN" for edge in edges)
+    return "minimum support: 2-domain mechanism demoted to CANDIDATE, 3-domain stands as PATTERN"
+
+
+def test_typed_edges():
+    phrases = ["verify at the source", "original source"]
+    same = magnet.edge_relation(phrases, "Verify at the source itself",
+                                 "Always verify at the source, every time")
+    assert same == "identical", same
+    diff = magnet.edge_relation(phrases, "Read the original source reading",
+                                 "Check it where it lives, never a summary")
+    assert diff == "analogous", diff
+    clash = magnet.edge_relation(phrases, "Never trust a summary of it",
+                                  "A summary is always required here")
+    assert clash == "conflicting", clash
+    return "typed edges: identical / analogous / conflicting all distinguished"
+
+
+def test_contested_edge():
+    edges = [{"mechanism": "verify-at-source", "a": "A", "b": "B"}]
+    ruling = bare_node("LATER RULING", "system",
+                       "The verify-at-source habit was overruled for internal "
+                       "drafts; the precedent stands distinguished there.",
+                       precedent=True, line=9)
+    contested = magnet.contest_edges(edges, [ruling])
+    assert contested and edges[0]["verdict"] == "CONTESTED", edges
+    assert edges[0]["contested_by"] == "x.md:9"
+    clean = [{"mechanism": "verify-at-source", "a": "A", "b": "B"}]
+    magnet.contest_edges(clean, [bare_node("QUIET NOTE", "system",
+                                           "lunch was soup again", precedent=True)])
+    assert clean[0]["verdict"] == "UNCONTESTED"
+    return "contradiction repair: precedent-contradicted edge CONTESTED with its reference, clean edge UNCONTESTED"
+
+
+def test_precedent_weight_depreciation():
+    first = bare_node("ALWAYS VERIFY THE SOURCE", "system",
+                      "David ruled: always verify the source reading.",
+                      precedent=True, line=1)
+    second = bare_node("LATER CASE", "system",
+                       "The verify habit was overruled for drafts in this "
+                       "later ruling.", precedent=True, line=5)
+    third = bare_node("NARROWING CASE", "system",
+                      "The source rule is distinguished for titles only.",
+                      precedent=True, line=9)
+    records = magnet.precedent_records([first, second, third])
+    by_name = {record["name"]: record for record in records}
+    assert by_name["ALWAYS VERIFY THE SOURCE"]["weight"] == 0.3, records
+    kinds = [o["kind"] for o in by_name["ALWAYS VERIFY THE SOURCE"]["outcomes"]]
+    assert kinds == ["overruled", "distinguished"], kinds
+    assert by_name["LATER CASE"]["weight"] == 1.0
+    weight, reference = magnet.precedent_weight_for("verify the widget", records)
+    assert weight == 0.3 and reference == "x.md:1", (weight, reference)
+    none_weight, none_ref = magnet.precedent_weight_for("unrelated words", records)
+    assert none_weight is None and none_ref is None
+    return "precedent outcomes: overrule -0.5 and distinguish -0.2 depreciate the weight; the record is kept, not deleted"
+
+
+def test_fever_accounting_and_manifest():
+    with tempfile.TemporaryDirectory() as folder:
+        target = write_file(folder, "corpus.md", "line one\n")
+        manifest_path = os.path.join(folder, "manifest.json")
+        manifest = magnet.freeze_manifest(paths=[target],
+                                          manifest_path=manifest_path)
+        assert magnet.manifest_drift(manifest) == []
+        with open(target, "a") as handle:
+            handle.write("line two — changed mid-run\n")
+        assert magnet.manifest_drift(manifest) == [
+            os.path.relpath(target, magnet.HOME)]
+        day = bare_node("DAY ENTRY", "system",
+                        "the widget post failed the warning check today",
+                        kind="dayfile", line=3)
+        empty_census = {"SEALED": [], "RISEN RISK": [], "TRUE DEAD": []}
+        buffer = io.StringIO()
+        with patched(MANIFEST_PATH=os.path.join(folder, "diag-manifest.json"),
+                     read_state=lambda: {"not_run": [], "gate": None,
+                                         "versions": None},
+                     scan_graveyard=lambda versions: empty_census,
+                     rederive_passes=lambda nodes, state: []):
+            with redirect_stdout(buffer):
+                outcome = magnet.diagnose([day], [], ["memory/2026-12-02.md"])
+        output = buffer.getvalue()
+        assert "FEVER ACCOUNTING" in output, output
+        assert "claims asserted:" in output and "supported fraction:" in output
+        assert outcome["claims_asserted"] >= 1, outcome
+        assert 0.0 <= outcome["supported_fraction"] <= 1.0
+        assert outcome["manifest_files"] >= 1
+    return "diagnose header prints claims asserted AND supported fraction together; the frozen manifest catches a mid-run change"
+
+
+def test_polarity_gate_and_revisit():
+    problem = {"name": "P", "a": "x", "b": "y", "center": "z",
+               "text": "this has one answer; settle it and choose one"}
+    kind, evidence = magnet.classify_spectrum(problem)
+    assert kind == "PROBLEM" and "one answer" in evidence, (kind, evidence)
+    polarity = {"name": "Q", "a": "x", "b": "y", "center": "both at once",
+                "text": "both truths hold at once, an ongoing tension"}
+    kind, evidence = magnet.classify_spectrum(polarity)
+    assert kind == "POLARITY" and evidence
+    bare = {"name": "R", "a": "x", "b": "y", "center": "z", "text": "plain words"}
+    kind, evidence = magnet.classify_spectrum(bare)
+    assert kind == "POLARITY" and "defaulted" in evidence
+    scores = {"a": (5, 0, []), "b": (1, 0, []), "center": (4, 0, [])}
+    assert magnet.problem_verdict(scores, "a") == "CURRENT BENEFITS"
+    assert magnet.problem_verdict(scores, "b") == "OPPOSITE BENEFITS"
+    rows = magnet.spectrum_analysis([])
+    assert rows and all(row[6].startswith("revisit") for row in rows), rows[:1]
+    assert all(row[4] in ("POLARITY", "PROBLEM") for row in rows)
+    return "polarity gate classifies both ways with evidence; PROBLEM verdicts skip the center; every verdict carries a REVISIT-IF"
+
+
 TESTS = [test_cross_domain_connection, test_same_domain_not_connection,
          test_orphan_flagged, test_missing_source_not_run,
          test_cross_examination, test_graveyard_classes,
          test_absence_claims, test_forge_both_classes,
          test_hunt_finds_shared_phrase, test_spectrum_verdicts,
-         test_spectrum_recorded_parse]
+         test_spectrum_recorded_parse, test_double_built_layer,
+         test_double_unbuilt_layer, test_double_single_layer,
+         test_double_resemblance_trap, test_double_harvest_attribution,
+         test_minimum_support, test_typed_edges, test_contested_edge,
+         test_precedent_weight_depreciation,
+         test_fever_accounting_and_manifest,
+         test_polarity_gate_and_revisit, test_source_path_routing,
+         test_parse_nodes_default_mode, test_forged_test_decodes_output]
 
 
 def main():

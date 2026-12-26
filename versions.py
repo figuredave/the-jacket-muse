@@ -32,7 +32,9 @@ Usage:
   versions.py live <artifact>
   versions.py check
   versions.py list
-Statuses: live, superseded, unlisted, draft, held, removed.
+Statuses: live, superseded, unlisted, draft, held, removed, museum
+(museum = revived into the study home by resuscitate.py — on record,
+explicitly not production).
 Exit codes: 0 = clean, 1 = flags raised, 2 = NOT-RUN / usage.
 The registry lives beside this file (versions.json); an empty or
 missing registry answers NOT-RUN, never a guessed "nothing live".
@@ -43,7 +45,8 @@ from zoneinfo import ZoneInfo
 
 REGISTRY_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "versions.json")
-STATUSES = {"live", "superseded", "unlisted", "draft", "held", "removed"}
+STATUSES = {"live", "superseded", "unlisted", "draft", "held", "removed",
+            "museum"}
 
 
 def load_registry():

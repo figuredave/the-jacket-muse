@@ -75,6 +75,20 @@ SUNBEAM = (
     'if __name__ == "__main__":\n'
     '    main()\n')
 
+LANTERN = (
+    '"""LANTERN — lights the workbench corner.\n\n'
+    'Prints its glow word. Retired when the bench was rewired.\n"""\n'
+    'GLOW = "amber"\n\n\n'
+    'def main():\n'
+    '    print(GLOW)\n\n\n'
+    'if __name__ == "__main__":\n'
+    '    main()\n')
+
+LANTERN_TEST = (
+    "import lantern\n"
+    "assert lantern.GLOW == 'amber'\n"
+    "print('lantern test ok')\n")
+
 
 def build_city(root):
     sandbox = os.path.join(root, "workspace", "sandbox")
@@ -111,6 +125,8 @@ def build_city(root):
     write_file(os.path.join(graveyard, "brokentool.py"), BROKENTOOL)
     write_file(os.path.join(graveyard, "brokentool_test.py"),
                BROKENTOOL_TEST)
+    write_file(os.path.join(graveyard, "lantern.py"), LANTERN)
+    write_file(os.path.join(graveyard, "lantern_test.py"), LANTERN_TEST)
     sunbeam_path = os.path.join(graveyard, "sunbeam.py")
     write_file(sunbeam_path, SUNBEAM)
     old_stamp = time.mktime((2026, 12, 1, 12, 0, 0, 0, 0, -1))
@@ -130,11 +146,31 @@ def main():
               and "RULING: REVIVED" in out, out[-300:])
         check("revived copy promoted to the live home",
               os.path.isfile(os.path.join(sandbox, "soundtool.py")))
+        check("ruling records BOTH standards (death-date and today)",
+              "death-date standard (its own era test): PASS" in out
+              and "death-date standard PASS" in out
+              and "today's standard PASS" in out, out[-500:])
         entries = json.loads(open(os.path.join(
             sandbox, "versions.json"), encoding="utf-8").read())
         check("revival recorded in the version ledger",
               any(entry.get("artifact") == "soundtool"
                   and entry.get("version", "").startswith("revived-")
+                  for entry in entries))
+        lantern = os.path.join(graveyard, "lantern.py")
+        code, out = run_cli(root, ["attempt", lantern, "--museum"])
+        check("sound tool can be ruled MUSEUM instead of revived",
+              code == 0 and "RULING: MUSEUM" in out
+              and "NOT production" in out, out[-400:])
+        check("museum copy lands in the museum home, not production",
+              os.path.isfile(os.path.join(sandbox, "resuscitate-museum",
+                                          "lantern.py"))
+              and not os.path.isfile(os.path.join(sandbox, "lantern.py")))
+        entries = json.loads(open(os.path.join(
+            sandbox, "versions.json"), encoding="utf-8").read())
+        check("museum status recorded distinctly in the ledger",
+              any(entry.get("artifact") == "lantern"
+                  and entry.get("status") == "museum"
+                  and entry.get("version", "").startswith("museum-")
                   for entry in entries))
         check("ruling written to the resuscitate log",
               os.path.isfile(os.path.join(sandbox,

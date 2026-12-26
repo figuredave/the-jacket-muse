@@ -15,21 +15,32 @@ step stops the revival with the reason recorded:
   3. PRECEDENT DRIFT every standing ruling recorded AFTER its death
                      that touches its domain: does the dead design
                      break today's law? Each conflict cited.
-  4. REBUILD+RETEST  in a staging ward, at TODAY's standard: it runs,
-                     its tests pass (written fresh if none), the
+  4. REBUILD+RETEST  in a staging ward, at TWO standards, both
+                     recorded in the ruling: the DEATH-DATE standard
+                     (its own era test — does it still do what it did
+                     when it died?) and TODAY's standard (it runs, its
+                     tests pass — written fresh if none — the
                      readability perimeter is CLEAN, boundary probes
-                     draw no traceback. The live system is untouched.
+                     draw no traceback). The live system is untouched.
   5. RULING          REVIVED (staged copy promoted to its live home,
                      version recorded in the ledger, zombie copies
-                     listed for sealing) or STAYS DEAD (reason on
-                     record — a second attempt on a ruled-dead
-                     artifact REFUSES unless the ruling is cited and
-                     new evidence is named). NOT-RUN when a step's
-                     source is unreadable.
+                     listed for sealing), MUSEUM (with --museum:
+                     revived into the isolated museum home to be
+                     studied — explicitly NOT production, ledger
+                     status "museum", recorded distinctly), or STAYS
+                     DEAD (reason on record — a second attempt on a
+                     ruled-dead artifact REFUSES unless the ruling is
+                     cited and new evidence is named). NOT-RUN when a
+                     step's source is unreadable.
+
+  The dual standard and the MUSEUM verdict are research upgrades
+  (2026-12-25, from the worldwide coding-tactics research — Software
+  Heritage / EaaSI: preservation is not revival; an artifact can come
+  back as an exhibit instead of a worker).
 
 Usage:
   resuscitate.py examine <path>            steps 1-3, report only
-  resuscitate.py attempt <path> [--reconsider "<new evidence>"]
+  resuscitate.py attempt <path> [--reconsider "<new evidence>"] [--museum]
   resuscitate.py ward                      graveyard census
 Exit codes: 0 = revived / report ran, 1 = stays dead / refused,
 2 = NOT-RUN / usage. (Same convention as versions.py.)
@@ -48,6 +59,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from datetime import date, datetime
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,6 +86,7 @@ def build_layout():
         layout.update({
             "sandbox": sandbox,
             "ward_dir": os.path.join(sandbox, "resuscitate-ward"),
+            "museum_dir": os.path.join(sandbox, "resuscitate-museum"),
             "log_path": os.path.join(sandbox, "resuscitate-log.jsonl"),
             "ledger_path": os.path.join(sandbox, "versions.json"),
             "versions_py": os.path.join(sandbox, "versions.py"),
@@ -211,12 +224,22 @@ def find_test_file(path):
     return None
 
 
+@contextmanager
+def temp_staged_copy(path):
+    """A staged temp copy of the artifact as a context manager: yields
+    the staged path (None when the copy failed) and always removes the
+    staging root on exit."""
+    staging = tempfile.mkdtemp(prefix="resuscitate-stage-")
+    try:
+        yield stage_copy(path, staging)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
+
+
 def probe_broken(path):
     """Run the artifact (or its test) in a temp copy. Broken means a
     traceback or a failing test — a usage message is not a failure."""
-    staging = tempfile.mkdtemp(prefix="resuscitate-probe-")
-    try:
-        staged = stage_copy(path, staging)
+    with temp_staged_copy(path) as staged:
         if staged is None:
             return None, "could not stage a temp copy"
         test_file = find_test_file(staged)
@@ -242,8 +265,6 @@ def probe_broken(path):
             tail = err.strip().splitlines()
             return True, "crashes on a plain run: " + tail[-1]
         return False, "plain run draws no traceback"
-    finally:
-        shutil.rmtree(staging, ignore_errors=True)
 
 
 def stage_copy(path, staging_root):
@@ -445,6 +466,30 @@ def gauntlet(staged):
     return checks, None
 
 
+def death_standard_check(path):
+    """The DEATH-DATE standard: does the artifact still do what it did
+    when it died? The measure is its OWN era test — the test file that
+    sits beside the original — run against a fresh temp copy of the
+    original. Returns a (label, passed, detail) check row, or None
+    when there is no era test to run (stated, never faked)."""
+    era_test = find_test_file(path)
+    if not era_test:
+        return None
+    with temp_staged_copy(path) as staged:
+        if staged is None:
+            return None
+        staged_test = find_test_file(staged)
+        if staged_test is None:
+            return None
+        code, out, err = run_probe([sys.executable, staged_test],
+                                   os.path.dirname(staged_test))
+        if code is None:
+            return None
+        tail = (err.strip() or out.strip()).splitlines()
+        detail = "" if code == 0 else (tail[-1] if tail else "")
+        return ("death-date standard (its own era test)", code == 0, detail)
+
+
 def log_event(payload):
     log_path = LAYOUT.get("log_path")
     if not log_path:
@@ -541,15 +586,15 @@ def record_ruling(identity, ruling, reason, extra=None):
     return payload
 
 
-def rule_dead(identity, reason):
+def rule_dead(identity, reason, extra=None):
     """Record a STAYS DEAD ruling, announce it, and hand back the
     attempt's exit code — the one shape every death ruling takes."""
-    record_ruling(identity, "STAYS DEAD", reason)
+    record_ruling(identity, "STAYS DEAD", reason, extra)
     print("RULING: STAYS DEAD — " + reason)
     return 1
 
 
-def attempt(path, reconsider):
+def attempt(path, reconsider, museum=False):
     report, code = examine(path)
     print_report(report)
     if code == 2:
@@ -590,51 +635,82 @@ def attempt(path, reconsider):
         record_ruling(identity, "NOT-RUN", problem)
         print("NOT-RUN: " + problem)
         return 2
-    failed = [check for check in checks if not check[1]]
+    era = death_standard_check(path)
+    if era is not None:
+        checks = [era] + checks
     for label, passed, detail in checks:
         print("  gauntlet " + label + ": " + ("PASS" if passed else
               "FAIL " + detail))
+    standards = dual_standard_summary(era, checks)
+    print("  standards: " + standards["death_date"] + " · "
+          + standards["today"])
+    failed = [check for check in checks if not check[1]]
     if failed:
         reason = "gauntlet: " + failed[0][0] + " — " + failed[0][2]
-        return rule_dead(identity, reason)
-    return promote(path, staged, identity)
+        return rule_dead(identity, reason, {"standards": standards})
+    return promote(path, staged, identity, museum=museum,
+                   standards=standards)
 
 
-def promote(path, staged, identity):
-    live_home = LAYOUT["live_home"]
+def dual_standard_summary(era, checks):
+    """Both standards, as the ruling records them: the death-date
+    verdict from the era check, today's verdict from the gauntlet
+    proper (every check after the era row)."""
+    if era is None:
+        death_line = "death-date standard NOT-RUN (no era test on record)"
+    else:
+        death_line = "death-date standard " + ("PASS" if era[1] else "FAIL")
+    today_rows = checks[1:] if era is not None else checks
+    today_line = "today's standard " + (
+        "PASS" if all(row[1] for row in today_rows) else "FAIL")
+    return {"death_date": death_line, "today": today_line}
+
+
+def promote(path, staged, identity, museum=False, standards=None):
     name = os.path.basename(path.rstrip("/"))
-    destination = os.path.join(live_home, name)
+    if museum:
+        home = LAYOUT["museum_dir"]
+        os.makedirs(home, exist_ok=True)
+        ruling, status, venue = "MUSEUM", "museum", "museum"
+        verb = "placed in the museum (study only — NOT production)"
+    else:
+        home = LAYOUT["live_home"]
+        ruling, status, venue = "REVIVED", "live", "sandbox"
+        verb = "promoted to"
+    destination = os.path.join(home, name)
     zombies = zombie_copies(identity["name"], path)
     if os.path.abspath(destination) == os.path.abspath(path):
-        note = "already in its live home"
+        note = "already in its " + ("museum" if museum else "live") + " home"
     elif os.path.exists(destination):
-        reason = "live home already holds a different " + name
-        return rule_dead(identity, reason)
+        reason = ("museum" if museum else "live home") \
+            + " already holds a different " + name
+        return rule_dead(identity, reason, {"standards": standards})
     else:
         if os.path.isdir(staged):
             shutil.copytree(staged, destination)
         else:
             shutil.copy2(staged, destination)
-        note = "promoted to " + destination
-    version = "revived-" + today_stamp()
-    ledger_note = record_in_ledger(identity["name"], version, note)
+        note = verb + " " + destination
+    version = ("museum-" if museum else "revived-") + today_stamp()
+    ledger_note = record_in_ledger(identity["name"], version, note,
+                                   status=status, venue=venue)
     extra = {"version": version, "zombies_for_sealing": zombies,
-             "ledger": ledger_note}
-    record_ruling(identity, "REVIVED", note, extra)
-    print("RULING: REVIVED — " + note + "; version " + version
+             "ledger": ledger_note, "standards": standards}
+    record_ruling(identity, ruling, note, extra)
+    print("RULING: " + ruling + " — " + note + "; version " + version
           + " (" + ledger_note + ")")
     for zombie in zombies:
         print("  zombie copy listed for sealing: " + zombie)
     return 0
 
 
-def record_in_ledger(name, version, note):
+def record_in_ledger(name, version, note, status="live", venue="sandbox"):
     versions_py = LAYOUT.get("versions_py")
     if not versions_py or not os.path.isfile(versions_py):
         return "ledger NOT-RUN (versions.py not found)"
     code, out, err = run_probe(
-        [sys.executable, versions_py, "add", name, version, "sandbox",
-         "live", "revived by resuscitate.py: " + note], HERE)
+        [sys.executable, versions_py, "add", name, version, venue,
+         status, "revived by resuscitate.py: " + note], HERE)
     if code == 0:
         return "recorded in the version ledger"
     return "ledger write failed: " + (err.strip() or out.strip())[:120]
@@ -689,7 +765,8 @@ def main(arguments):
             spot = arguments.index("--reconsider")
             if spot + 1 < len(arguments):
                 reconsider = arguments[spot + 1]
-        return attempt(arguments[1], reconsider)
+        return attempt(arguments[1], reconsider,
+                       museum="--museum" in arguments)
     print("NOT-RUN: usage — examine|attempt|ward (see docstring)")
     return 2
 

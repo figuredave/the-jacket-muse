@@ -48,6 +48,20 @@
    "needle": 40,
    "locked": false,
    "note": "every-other-day pace unless David orders direct"
+  },
+  "audit_budget": {
+   "left": "audit little",
+   "right": "audit everything",
+   "needle": 60,
+   "locked": false,
+   "note": "how much of the estate a day's diagnosis may audit before the audit itself reports OVERFLOW (error-budget rule)"
+  },
+  "fix_budget": {
+   "left": "fix few",
+   "right": "fix everything found",
+   "needle": 25,
+   "locked": false,
+   "note": "findings taken into a day's fix queue; beyond the needle the rest is OVERFLOW \u2014 new non-essential work freezes, nothing is silently queued (error-budget rule)"
   }
  },
  "moves": [

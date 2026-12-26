@@ -1,1 +1,11 @@
-{"autonomy":"STANDARD","crew":"STANDARD","disclosure":"LAW","outreach":"STANDARD","speed":"STANDARD","strictness":"LAW","voice":"PRACTICE"}
+{
+ "audit_budget": "STANDARD",
+ "autonomy": "STANDARD",
+ "crew": "STANDARD",
+ "disclosure": "LAW",
+ "fix_budget": "STANDARD",
+ "outreach": "STANDARD",
+ "speed": "STANDARD",
+ "strictness": "LAW",
+ "voice": "PRACTICE"
+}
