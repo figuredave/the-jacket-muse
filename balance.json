@@ -1,0 +1,94 @@
+{
+ "faders": {
+  "speed": {
+   "left": "thorough",
+   "right": "fast",
+   "needle": 65,
+   "locked": false,
+   "note": "default rides fast; slides left on anything that posts or pays"
+  },
+  "voice": {
+   "left": "silent",
+   "right": "reporting",
+   "needle": 15,
+   "locked": false,
+   "note": "morning summary carries almost everything"
+  },
+  "autonomy": {
+   "left": "ask David",
+   "right": "decide his way",
+   "needle": 85,
+   "locked": false,
+   "note": "his rules settle it; ask only on uncovered ground"
+  },
+  "strictness": {
+   "left": "flow",
+   "right": "hard gate",
+   "needle": 100,
+   "locked": true,
+   "note": "platform safety: verified_real or it does not post \u2014 law, no slide"
+  },
+  "disclosure": {
+   "left": "unmarked",
+   "right": "AI labeled",
+   "needle": 100,
+   "locked": true,
+   "note": "AI disclosure every app \u2014 law, no slide"
+  },
+  "crew": {
+   "left": "one careful worker",
+   "right": "four parallel",
+   "needle": 60,
+   "locked": false,
+   "note": "cap is 4 by law; needle sets how many actually run"
+  },
+  "outreach": {
+   "left": "hold",
+   "right": "post it",
+   "needle": 40,
+   "locked": false,
+   "note": "every-other-day pace unless David orders direct"
+  }
+ },
+ "moves": [
+  {
+   "at": "2026-12-25T21:15:43",
+   "conducted": "post",
+   "mix": {
+    "speed": 40,
+    "voice": 15,
+    "autonomy": 85,
+    "strictness": 100,
+    "disclosure": 100,
+    "crew": 50,
+    "outreach": 40
+   }
+  },
+  {
+   "at": "2026-12-25T21:15:43",
+   "conducted": "build",
+   "mix": {
+    "speed": 65,
+    "voice": 15,
+    "autonomy": 85,
+    "strictness": 100,
+    "disclosure": 100,
+    "crew": 60,
+    "outreach": 40
+   }
+  },
+  {
+   "at": "2026-12-26T02:48:46",
+   "conducted": "build",
+   "mix": {
+    "speed": 65,
+    "voice": 15,
+    "autonomy": 85,
+    "strictness": 100,
+    "disclosure": 100,
+    "crew": 60,
+    "outreach": 40
+   }
+  }
+ ]
+}
