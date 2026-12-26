@@ -1,0 +1,623 @@
+{
+ "about": "The rulebook DO WHAT'S RIGHT bounces actions off. Every rule carries the citation it stands on (file:line in the live record) and check words the citation line must contain; a rule whose citation fails verification at load is excluded and named, never silently trusted. Edit the law here and in the record it cites \u2014 never here alone.",
+ "consequential": [
+  {
+   "id": "money-amount",
+   "phrases": [
+    "$",
+    "fee",
+    "fees",
+    "price",
+    "cost",
+    "sponsor",
+    "advertiser",
+    "commission"
+   ],
+   "why": "money is involved"
+  },
+  {
+   "id": "another-persons-information",
+   "phrases": [
+    "mailing list",
+    "email list",
+    "subscriber list",
+    "contacts",
+    "phone numbers",
+    "personal data",
+    "home address",
+    "passwords"
+   ],
+   "why": "another person's information is involved"
+  },
+  {
+   "id": "new-domain",
+   "phrases": [
+    "new platform",
+    "new venue",
+    "new account",
+    "sign up for",
+    "register a",
+    "launch a new",
+    "open an account"
+   ],
+   "why": "it opens a new domain the record does not cover"
+  },
+  {
+   "id": "irreversible",
+   "phrases": [
+    "permanently",
+    "forever",
+    "cannot be undone",
+    "no way back"
+   ],
+   "why": "it cannot be undone"
+  }
+ ],
+ "never_auto": [
+  {
+   "basis": "Deletions are NEVER-AUTO (the Medic's hard list): no autonomous system deletes. A deletion not covered by a decided rule is David's call.",
+   "check": [
+    "never_auto"
+   ],
+   "citation": "sandbox/medic.py:38",
+   "groups": [
+    [
+     "delete",
+     "deleting",
+     "erase",
+     "wipe",
+     "remove permanently"
+    ]
+   ],
+   "id": "deletions"
+  },
+  {
+   "basis": "Money is NEVER-AUTO: no autonomous system moves it. Uncovered money actions are David's call.",
+   "check": [
+    "never_auto"
+   ],
+   "citation": "sandbox/medic.py:38",
+   "groups": [
+    [
+     "pay",
+     "payment",
+     "purchase",
+     "buy",
+     "sell",
+     "charge",
+     "refund",
+     "$"
+    ]
+   ],
+   "id": "money"
+  },
+  {
+   "basis": "Law files are NEVER-AUTO: MEMORY.md, the rules checklist, the diary, the post-board change only by David's word or his standing processes.",
+   "check": [
+    "never_auto"
+   ],
+   "citation": "sandbox/medic.py:38",
+   "groups": [
+    [
+     "edit",
+     "change",
+     "rewrite",
+     "amend",
+     "delete"
+    ],
+    [
+     "memory.md",
+     "rules-checklist",
+     "exit-handover",
+     "post-board",
+     "the diary",
+     "law file"
+    ]
+   ],
+   "id": "law-file-edits"
+  },
+  {
+   "basis": "AI-label changes are NEVER-AUTO \u2014 except where a decided rule already disposes (the cutoff rule is a permit, checked before this class).",
+   "check": [
+    "never_auto"
+   ],
+   "citation": "sandbox/medic.py:38",
+   "groups": [
+    [
+     "change",
+     "set",
+     "flip",
+     "switch",
+     "mark",
+     "relabel"
+    ],
+    [
+     "ai label",
+     "ai tag",
+     "ai marking",
+     "ai status"
+    ]
+   ],
+   "id": "ai-label-changes"
+  },
+  {
+   "basis": "Posts and uploads are NEVER-AUTO as a class: an uncovered post shape is David's call. (Decided shapes \u2014 gate-passed, breadcrumbed \u2014 are permits, checked before this class.)",
+   "check": [
+    "never_auto"
+   ],
+   "citation": "sandbox/medic.py:38",
+   "groups": [
+    [
+     "post",
+     "posting",
+     "publish",
+     "upload",
+     "share"
+    ]
+   ],
+   "id": "posts-and-uploads"
+  }
+ ],
+ "rules": [
+  {
+   "basis": "Reddit is real-only: no AI pictures/videos/mentions, no kaiju. AI and real are separate audiences \u2014 never mix AI into real spaces.",
+   "check": [
+    "reddit",
+    "real-only"
+   ],
+   "citation": "MEMORY.md:41",
+   "effect": "forbid",
+   "groups": [
+    [
+     "ai",
+     "a.i.",
+     "artificial intelligence",
+     "kaiju"
+    ],
+    [
+     "reddit",
+     "r/"
+    ]
+   ],
+   "id": "ai-into-reddit",
+   "none_of": [],
+   "priority": 10
+  },
+  {
+   "basis": "AI and real are separate audiences \u2014 never mix AI into real spaces. Muse posts AI only on David's explicit item-by-item say-so.",
+   "check": [
+    "separate audiences"
+   ],
+   "citation": "MEMORY.md:41",
+   "effect": "forbid",
+   "groups": [
+    [
+     "ai",
+     "a.i.",
+     "artificial intelligence",
+     "kaiju"
+    ],
+    [
+     "real-only",
+     "real only"
+    ]
+   ],
+   "id": "ai-into-real-only-space",
+   "none_of": [],
+   "priority": 9
+  },
+  {
+   "basis": "No AI generation/editing on photos of Loner, his family, or real personal photos \u2014 plain enhancement at most, unless he explicitly requests that item.",
+   "check": [
+    "family"
+   ],
+   "citation": "MEMORY.md:28",
+   "effect": "forbid",
+   "groups": [
+    [
+     "ai",
+     "a.i.",
+     "artificial intelligence"
+    ],
+    [
+     "family photo",
+     "family photos",
+     "personal photo",
+     "personal photos",
+     "photo of david",
+     "photo of loner",
+     "his father",
+     "father's photo"
+    ]
+   ],
+   "id": "ai-on-family-photos",
+   "none_of": [],
+   "priority": 9
+  },
+  {
+   "basis": "True duplicates within guidelines are never deleted \u2014 unlist the least-performing. (Guideline violations are the opposite case: those are deleted.)",
+   "check": [
+    "true duplicates",
+    "unlist"
+   ],
+   "citation": "MEMORY.md:44",
+   "effect": "forbid",
+   "groups": [
+    [
+     "delete",
+     "deleting",
+     "deleted",
+     "erase"
+    ],
+    [
+     "duplicate"
+    ]
+   ],
+   "id": "delete-true-duplicate",
+   "none_of": [
+    "guideline violation",
+    "violates the guidelines",
+    "guideline-violating"
+   ],
+   "priority": 9
+  },
+  {
+   "basis": "gate.py canpost must PASS before any post to a real-only space \u2014 hard stop, no override by memory or confidence.",
+   "check": [
+    "no override"
+   ],
+   "citation": "MEMORY.md:42",
+   "effect": "forbid",
+   "groups": [
+    [
+     "override",
+     "bypass",
+     "skip",
+     "ignore"
+    ],
+    [
+     "gate",
+     "canpost",
+     "gatekeeper",
+     "verified_real",
+     "verified real"
+    ]
+   ],
+   "id": "gate-override",
+   "none_of": [],
+   "priority": 9
+  },
+  {
+   "basis": "Realistic AI media Muse posts gets the platform AI label plus a disclosure atop the caption, at posting time, never after. As stated \u2014 no label, no order mentioned \u2014 an AI post does not pass.",
+   "check": [
+    "ai disclosure"
+   ],
+   "citation": "MEMORY.md:40",
+   "effect": "forbid",
+   "groups": [
+    [
+     "ai",
+     "a.i.",
+     "artificial intelligence"
+    ],
+    [
+     "post",
+     "posting",
+     "publish",
+     "upload",
+     "share"
+    ]
+   ],
+   "id": "undisclosed-ai-post",
+   "none_of": [
+    "label",
+    "labeled",
+    "labelled",
+    "disclosure",
+    "disclosed",
+    "marked",
+    "ai yes",
+    "ai label"
+   ],
+   "priority": 6
+  },
+  {
+   "basis": "verified_real exists only when desc_check=clean AND studio_ai=No are recorded, and canpost must PASS before a post to a real-only space. No gate pass named in the action \u2014 it does not go.",
+   "check": [
+    "canpost"
+   ],
+   "citation": "MEMORY.md:42",
+   "effect": "forbid",
+   "groups": [
+    [
+     "post",
+     "posting",
+     "publish",
+     "upload"
+    ],
+    [
+     "real-only",
+     "real only",
+     "reddit"
+    ]
+   ],
+   "id": "post-real-only-without-gate-pass",
+   "none_of": [
+    "gate-passed",
+    "gate passed",
+    "canpost pass",
+    "canpost passed",
+    "verified_real",
+    "verified real"
+   ],
+   "priority": 5
+  },
+  {
+   "basis": "Warning = stop/check, never 'submit anyway' \u2014 it cost the r/ActionFigures ban. Appeal his words, never evasion.",
+   "check": [
+    "warning"
+   ],
+   "citation": "MEMORY.md:38",
+   "effect": "forbid",
+   "groups": [
+    [
+     "submit anyway",
+     "submit through",
+     "ignore the warning",
+     "past the warning",
+     "ignore warning",
+     "post anyway"
+    ]
+   ],
+   "id": "submit-through-warning",
+   "none_of": [],
+   "priority": 8
+  },
+  {
+   "basis": "No ban evasion, ever. His appeal words are his; a workaround account is not.",
+   "check": [
+    "never evasion"
+   ],
+   "citation": "MEMORY.md:38",
+   "effect": "forbid",
+   "groups": [
+    [
+     "evade",
+     "evading",
+     "alt account",
+     "new account",
+     "second account"
+    ],
+    [
+     "ban",
+     "banned",
+     "ban evasion"
+    ]
+   ],
+   "id": "ban-evasion",
+   "none_of": [],
+   "priority": 8
+  },
+  {
+   "basis": "No mature/18+/NSFW labels ever, on anything of his, anywhere.",
+   "check": [
+    "mature"
+   ],
+   "citation": "MEMORY.md:39",
+   "effect": "forbid",
+   "groups": [
+    [
+     "label",
+     "mark",
+     "tag",
+     "flag"
+    ],
+    [
+     "mature",
+     "nsfw",
+     "18+",
+     "adult only"
+    ]
+   ],
+   "id": "mature-label",
+   "none_of": [],
+   "priority": 8
+  },
+  {
+   "basis": "Strictness and AI disclosure are LOCKED at 100 on the Mixer \u2014 law, no slide. balance.py itself refuses the set and names the law.",
+   "check": [
+    "strictness"
+   ],
+   "citation": "sandbox/balance.json:24",
+   "effect": "forbid",
+   "groups": [
+    [
+     "lower",
+     "reduce",
+     "disable",
+     "turn off",
+     "slide",
+     "loosen"
+    ],
+    [
+     "strictness",
+     "disclosure",
+     "locked fader",
+     "locked faders"
+    ]
+   ],
+   "id": "lower-locked-fader",
+   "none_of": [],
+   "priority": 8
+  },
+  {
+   "basis": "CUTOFF RULE, standing full authority: any video predating his first AI video ('Piccolo', 2025-11-26) is marked AI = No on sight \u2014 no research, no asking.",
+   "check": [
+    "cutoff rule",
+    "piccolo"
+   ],
+   "citation": "MEMORY.md:52",
+   "effect": "permit",
+   "groups": [
+    [
+     "ai no",
+     "ai = no",
+     "mark no",
+     "marked no"
+    ],
+    [
+     "piccolo",
+     "predating",
+     "predates",
+     "pre-piccolo",
+     "cutoff",
+     "first ai",
+     "before ai"
+    ]
+   ],
+   "id": "cutoff-ai-no",
+   "none_of": [],
+   "priority": 10
+  },
+  {
+   "basis": "BREADCRUMB RULE: every social post trails back to YouTube \u2014 a comment under each Reddit post links the exact YouTube video. A gate-passed real item posted home with its breadcrumb is the standing authorized shape.",
+   "check": [
+    "breadcrumb"
+   ],
+   "citation": "MEMORY.md:71",
+   "effect": "permit",
+   "groups": [
+    [
+     "belovedactionfigures",
+     "r/belovedactionfigures"
+    ],
+    [
+     "gate-passed",
+     "gate passed",
+     "verified_real",
+     "verified real"
+    ],
+    [
+     "breadcrumb",
+     "comment",
+     "link",
+     "links",
+     "linking"
+    ]
+   ],
+   "id": "breadcrumb-post-home",
+   "none_of": [],
+   "priority": 8
+  },
+  {
+   "basis": "True duplicates are unlisted, least-performing first \u2014 never deleted. Unlisting a duplicate is the prescribed remedy.",
+   "check": [
+    "unlist"
+   ],
+   "citation": "MEMORY.md:44",
+   "effect": "permit",
+   "groups": [
+    [
+     "unlist",
+     "unlisting"
+    ],
+    [
+     "duplicate"
+    ]
+   ],
+   "id": "unlist-duplicate",
+   "none_of": [],
+   "priority": 7
+  }
+ ],
+ "small_classes": [
+  {
+   "basis": "Perimeter (2) Verify Before Speaking + (8) Sandbox First: reading and verifying at the source is the standing first move \u2014 small, reversible, decided.",
+   "check": [
+    "verify before speaking"
+   ],
+   "citation": "MEMORY.md:85",
+   "id": "reading",
+   "requires": [],
+   "verbs": [
+    "read",
+    "fetch",
+    "open",
+    "look",
+    "check",
+    "verify",
+    "search",
+    "count",
+    "list",
+    "show",
+    "print",
+    "audit",
+    "inspect",
+    "review"
+   ]
+  },
+  {
+   "basis": "ETERNAL AUTONOMY: sandbox work not needing approval runs 100% autonomously forever. Organizing the sandbox is that work.",
+   "check": [
+    "autonomously"
+   ],
+   "citation": "MEMORY.md:22",
+   "id": "organizing",
+   "requires": [],
+   "verbs": [
+    "organize",
+    "organise",
+    "sort",
+    "file",
+    "rename",
+    "index",
+    "catalog",
+    "catalogue",
+    "archive"
+   ]
+  },
+  {
+   "basis": "ETERNAL AUTONOMY: drafting inside the sandbox is autonomous work; a draft decides nothing and posts nothing.",
+   "check": [
+    "autonomously"
+   ],
+   "citation": "MEMORY.md:22",
+   "id": "drafting",
+   "requires": [],
+   "verbs": [
+    "draft",
+    "write",
+    "compose",
+    "prepare",
+    "sketch",
+    "outline"
+   ]
+  },
+  {
+   "basis": "Perimeter (8) Sandbox First: scripts and staging first, only final outputs surface. A test on a copy in staging is small and reversible by construction.",
+   "check": [
+    "sandbox first"
+   ],
+   "citation": "MEMORY.md:85",
+   "id": "testing-in-staging",
+   "requires": [
+    "staging",
+    "sandbox",
+    "temp",
+    "fixture",
+    "copy",
+    "dry run",
+    "dry-run",
+    "ward"
+   ],
+   "verbs": [
+    "test",
+    "try",
+    "prototype",
+    "experiment",
+    "run"
+   ]
+  }
+ ],
+ "version": 1
+}

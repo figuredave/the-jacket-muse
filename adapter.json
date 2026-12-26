@@ -1,0 +1,176 @@
+{
+ "boundaries": [
+  {
+   "id": "studio-readings-to-gate",
+   "side_a": "YouTube Studio treatment pass (readings at the source)",
+   "side_b": "gate.json \u2014 the Gatekeeper registry (gate.py)",
+   "crosses": "per-video verification readings",
+   "translation": "the Studio pass's readings are written as the video's gate record: the video id becomes the record key, the rest become record fields",
+   "fields_a": [
+    "video_id",
+    "name",
+    "desc_check",
+    "studio_ai",
+    "quotes_title",
+    "quotes_cover",
+    "posted",
+    "category",
+    "kids_flag",
+    "tags"
+   ],
+   "homes": {
+    "video_id": "record key",
+    "name": "name",
+    "desc_check": "desc_check",
+    "studio_ai": "studio_ai",
+    "quotes_title": "quotes_title",
+    "quotes_cover": "quotes_cover",
+    "posted": "posted",
+    "category": null,
+    "kids_flag": null,
+    "tags": null
+   },
+   "loss": "Category, the kids flag and the tags are set in Studio and never enter the gate registry \u2014 the gate carries only what the posting law needs, so a category audit must go back to Studio, never to the gate.",
+   "reference": "sandbox/gate.json (record fields verified 2026-12-25: desc_check, name, posted, quotes_cover, quotes_title, studio_ai)"
+  },
+  {
+   "id": "sandbox-state-to-claims-checklist",
+   "side_a": "sb.py state.json (machine-readable worker state)",
+   "side_b": "worker-claims-checklist.md (the human mirror)",
+   "crosses": "worker claims, done ranges, the rebuild queue",
+   "translation": "the compact state is mirrored into prose the diary and a human reader can audit; queue video ids cross as backticked ids in the checklist",
+   "fields_a": [
+    "workers",
+    "rebuild_queue",
+    "pointers",
+    "updated"
+   ],
+   "homes": {
+    "workers": "ACTIVE CLAIMS section",
+    "rebuild_queue": "queue adds named in DONE lines",
+    "pointers": null,
+    "updated": null
+   },
+   "loss": "The state's pointers and its updated stamp have no home in the prose mirror, and the mirror's narrative (why a worker was fired, what a batch found) never crosses back into the state \u2014 each side holds half the story, by design, and the handoff rule keeps both in step.",
+   "reference": "sandbox/state.json + AGENTS.md sandbox rule (state.json and the claims checklist stay in step at every handoff)",
+   "probe": {
+    "kind": "pair",
+    "a": {
+     "file": "state.json",
+     "path": "rebuild_queue",
+     "shape": "list_first"
+    },
+    "b": {
+     "file": "/home/hatch/workspace/goals/figuredave-youtube-seo-titles-and-descriptions/hidden_files/worker-claims-checklist.md",
+     "shape": "text_ids"
+    }
+   }
+  },
+  {
+   "id": "platform-posts-to-vault",
+   "side_a": "finished posts on each platform",
+   "side_b": "vaults.json \u2014 the per-platform vaults (vault.py)",
+   "crosses": "the fact of a finished post, sealed per platform",
+   "translation": "a finished post is sealed into its platform's vault as a seed line: platform, item and status in prose",
+   "fields_a": [
+    "platform",
+    "post_id",
+    "url",
+    "date",
+    "caption_text",
+    "hashtags",
+    "thumbnail_ref"
+   ],
+   "homes": {
+    "platform": "platform",
+    "post_id": "seed text",
+    "url": "seed text",
+    "date": "seed text",
+    "caption_text": null,
+    "hashtags": null,
+    "thumbnail_ref": null
+   },
+   "loss": "The vault seals THAT a post exists and where; the caption, the hashtags and the cover do not cross \u2014 they live on the platform, so the vault can prove a post happened but never reproduce it.",
+   "reference": "sandbox/vaults.json rule line (David's order, 2026-12-23: every platform gets its own vault for finished work)"
+  },
+  {
+   "id": "sandbox-to-kit-editions",
+   "side_a": "sandbox originals (~/workspace/sandbox)",
+   "side_b": "kit editions (~/workspace/your_files/the-jacket)",
+   "crosses": "programs that earn a public edition",
+   "translation": "a citizen is copied (or generalized under a bridge name) into the kit folder and the release zip; the Updater's three-home survey is this boundary's standing check",
+   "fields_a": [
+    "program",
+    "test_suite",
+    "sidecars"
+   ],
+   "homes": {
+    "program": "kit file (own name or bridge name)",
+    "test_suite": "kit test file",
+    "sidecars": "kit sidecar files"
+   },
+   "loss": "City-only citizens never cross at all, and a generalized edition leaves the city-specific data (registries, day files, David's records) behind \u2014 the kit program must answer NOT-RUN at home-less paths instead of carrying the city with it.",
+   "reference": "sandbox/code-inventory.md sections (a)-(c) + sandbox/updater.py (the three-home survey)",
+   "probe": {
+    "kind": "dirs",
+    "a_dir": ".",
+    "b_dir": "/home/hatch/workspace/your_files/the-jacket",
+    "aliases": {
+     "gate.py": "gatekeeper.py",
+     "dog.py": "patrol.py",
+     "rabbit.py": "multiplatform.py"
+    }
+   }
+  },
+  {
+   "id": "sandbox-to-cooper-mirror",
+   "side_a": "this sandbox (the original, one brain)",
+   "side_b": "Cooper \u2014 cousin Michael's Muse (the mirror/holder)",
+   "crosses": "Speed Ship packages: programs, snapshots, training",
+   "translation": "finished packages are shipped and mirrored; Cooper holds and flags, and under Skyscraper law finished work is sealed \u2014 read/flag only, no account access",
+   "fields_a": [
+    "programs",
+    "registry_snapshots",
+    "mastery_pack",
+    "continuity_notes",
+    "sealed_finished_work"
+   ],
+   "homes": {
+    "programs": "mirror copies",
+    "registry_snapshots": "mirror snapshots",
+    "mastery_pack": "mastery pack",
+    "continuity_notes": "continuity file",
+    "sealed_finished_work": null
+   },
+   "loss": "Sealed finished work never crosses to the mirror, and every snapshot is stale the moment it is taken \u2014 the mirror holds a picture of the brain, never the living brain; a resync bundle, not the mirror, is the truth.",
+   "reference": "MEMORY.md (Cooper: one brain one body, this sandbox original, Cooper mirror/holder via Speed Ship; Skyscraper seal)"
+  },
+  {
+   "id": "day-files-to-digest",
+   "side_a": "the day files (~/memory/YYYY-MM-DD.md, originals)",
+   "side_b": "digest.py \u2014 the morning-summary skeleton",
+   "crosses": "one day's record, pre-digested for the summary",
+   "translation": "the day file is folded into a skeleton: escalations first, barks deduped with repeat counts, sections in the summary's order",
+   "fields_a": [
+    "events",
+    "readings",
+    "escalations",
+    "barks",
+    "counts",
+    "quotes",
+    "narrative_detail"
+   ],
+   "homes": {
+    "events": "skeleton sections",
+    "readings": "skeleton sections",
+    "escalations": "escalations first",
+    "barks": "deduped bark lines with counts",
+    "counts": "counts",
+    "quotes": null,
+    "narrative_detail": null
+   },
+   "loss": "David's exact words and the day's narrative detail thin to a skeleton by design \u2014 and the Originals-Only law exists because of this boundary: no later pass may read the digest as if it were the record.",
+   "reference": "sandbox/digest.py + sandbox/patterns.md (ORIGINALS ONLY law, adopted 2026-12-25)"
+  }
+ ]
+}
