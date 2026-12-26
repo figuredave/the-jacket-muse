@@ -9,22 +9,20 @@ announcements, releases) that carry NO picture. A scan that reads 0 posts
 reports NOT-RUN, never CLEAN - a checker measuring nothing proves nothing."""
 import json, subprocess, sys
 COLD = ["join","download","github","free","invite","calling","wear it","improve it","my own code","public"]
-import sys as _s
-ids = _s.argv[1:]
+ids = sys.argv[1:]
 if not ids:
     try: ids = [l.strip() for l in open("coldscan_ids.txt") if l.strip()]
     except FileNotFoundError: ids = []
-except FileNotFoundError: ids = []
 gaps=[]; checked=0
 for pid in ids:
-    r = subprocess.run(["/opt/hatch/bin/facebook-cli","post","get","--post-id",pid],capture_output=True,text=True)
-    try: d = json.loads(r.stdout)
+    result = subprocess.run(["/opt/hatch/bin/facebook-cli","post","get","--post-id",pid],capture_output=True,text=True)
+    try: data = json.loads(result.stdout)
     except Exception: continue
-    posts = d.get("posts") or []
+    posts = data.get("posts") or []
     if not posts: continue
-    p = posts[0]; checked += 1
-    msg = (p.get("post_caption") or "")
-    has_pic = bool(p.get("media_type"))
+    post = posts[0]; checked += 1
+    msg = (post.get("post_caption") or "")
+    has_pic = bool(post.get("media_type"))
     if any(k in msg.lower() for k in COLD) and not has_pic:
         gaps.append(pid)
 print(f"checked {checked} posts at the source")
