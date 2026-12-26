@@ -1,0 +1,71 @@
+{
+ "source": "/home/hatch/workspace/exit-handover.md",
+ "cases": [
+  {
+   "firing": 1,
+   "class": "Facebook bare-caption decision (Model 1 fired from the Facebook posting stream)",
+   "source": "exit-handover.md FIRING #1",
+   "check": "captioncheck.py"
+  },
+  {
+   "firing": 2,
+   "class": "Perimeter recitation omitted the Handover Protocol (Model 2 fired from the protocol-recitation stream)",
+   "source": "exit-handover.md FIRING #2",
+   "check": "NOT-RUN"
+  },
+  {
+   "firing": 3,
+   "class": "Wrong species ID published (boxelder vs spotted lanternfly)",
+   "source": "exit-handover.md FIRING #3",
+   "check": "NOT-RUN"
+  },
+  {
+   "firing": 4,
+   "class": "Duplicate Threads posts + AI Kratos link in the customs cross-post run (Model 4 fired from the cross-posting stream)",
+   "source": "exit-handover.md FIRING #4",
+   "check": "dog.py"
+  },
+  {
+   "firing": 5,
+   "class": "Muse misread the restart order; handover skipped (Model 6)",
+   "source": "exit-handover.md FIRING #5",
+   "check": "chapter.py"
+  },
+  {
+   "firing": 6,
+   "class": "Unlabeled realistic AI content posted to Facebook/Instagram (Model 7)",
+   "source": "exit-handover.md FIRING #6",
+   "check": "gate.py"
+  },
+  {
+   "firing": 7,
+   "class": "Music rule misread: silent AI videos posted (Model 8)",
+   "source": "exit-handover.md FIRING #7",
+   "check": "musiclog.py"
+  },
+  {
+   "firing": 8,
+   "class": "AI-tainted post put on David's Reddit (Model 9)",
+   "source": "exit-handover.md FIRING #8",
+   "check": "gate.py"
+  },
+  {
+   "firing": 9,
+   "class": "David permanently banned from r/ActionFigures on Muse's advice (Model 10)",
+   "source": "exit-handover.md FIRING #9",
+   "check": "gate.py"
+  },
+  {
+   "firing": 10,
+   "class": "Zhredd declared \"verified real\" on a description-only check; it is AI-marked on YouTube (Model 11)",
+   "source": "exit-handover.md FIRING #10",
+   "check": "gate.py"
+  },
+  {
+   "firing": 11,
+   "class": "The Jacket proof chain (David invoked the handover himself: \"Handover strategy for all your mistakes you did today that wasn't fixed\")",
+   "source": "exit-handover.md FIRING #11",
+   "check": "screen.py"
+  }
+ ]
+}
