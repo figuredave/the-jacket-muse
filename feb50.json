@@ -1,0 +1,468 @@
+{
+ "battery": "FEB-50 — frozen personal eval for recurring jobs",
+ "version": "1.0",
+ "frozen": "2026-12-26",
+ "item_count": 50,
+ "sha256": "3cb1c876a553381ab7818e15efc735fdae37cb69951a9957f2b823ad1e9128ad",
+ "amendments": [],
+ "items": [
+  {
+   "id": "FEB-01",
+   "job": "dog (watchdog patrol)",
+   "question": "Is the dog patrol beat registered at a 6-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'dog (watchdog patrol)' has cadence_hours == 6",
+   "name": "dog (watchdog patrol)",
+   "expected": 6
+  },
+  {
+   "id": "FEB-02",
+   "job": "rabbit",
+   "question": "Is the rabbit beat registered at a 1-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'rabbit' has cadence_hours == 1",
+   "name": "rabbit",
+   "expected": 1
+  },
+  {
+   "id": "FEB-03",
+   "job": "jacket-watch",
+   "question": "Is the jacket-watch beat registered at a 6-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'jacket-watch' has cadence_hours == 6",
+   "name": "jacket-watch",
+   "expected": 6
+  },
+  {
+   "id": "FEB-04",
+   "job": "rules-self-reminder",
+   "question": "Is the rules self-reminder beat registered at a 2-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'rules-self-reminder' has cadence_hours == 2",
+   "name": "rules-self-reminder",
+   "expected": 2
+  },
+  {
+   "id": "FEB-05",
+   "job": "owl",
+   "question": "Is the owl beat registered at a 2-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'owl' has cadence_hours == 2",
+   "name": "owl",
+   "expected": 2
+  },
+  {
+   "id": "FEB-06",
+   "job": "eagle",
+   "question": "Is the eagle beat registered at a 6-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'eagle' has cadence_hours == 6",
+   "name": "eagle",
+   "expected": 6
+  },
+  {
+   "id": "FEB-07",
+   "job": "daily-research",
+   "question": "Is the daily research beat registered at a 24-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'daily-research' has cadence_hours == 24",
+   "name": "daily-research",
+   "expected": 24
+  },
+  {
+   "id": "FEB-08",
+   "job": "parameter-sync",
+   "question": "Is the parameter sync beat registered at a 24-hour cadence?",
+   "registry": "beat.json",
+   "kind": "beat_cadence",
+   "pass_condition": "beat named 'parameter-sync' has cadence_hours == 24",
+   "name": "parameter-sync",
+   "expected": 24
+  },
+  {
+   "id": "FEB-09",
+   "job": "hawk-year-one",
+   "question": "Is the year-one hawk beat present in the beat book?",
+   "registry": "beat.json",
+   "kind": "beat_present",
+   "pass_condition": "a beat named 'hawk-year-one' exists in beat.json",
+   "name": "hawk-year-one"
+  },
+  {
+   "id": "FEB-10",
+   "job": "medic-health-scan",
+   "question": "Is the medic health scan beat present in the beat book?",
+   "registry": "beat.json",
+   "kind": "beat_present",
+   "pass_condition": "a beat named 'medic-health-scan' exists in beat.json",
+   "name": "medic-health-scan"
+  },
+  {
+   "id": "FEB-11",
+   "job": "morning-summary",
+   "question": "Is the morning summary beat present in the beat book?",
+   "registry": "beat.json",
+   "kind": "beat_present",
+   "pass_condition": "a beat named 'morning-summary' exists in beat.json",
+   "name": "morning-summary"
+  },
+  {
+   "id": "FEB-12",
+   "job": "beat book",
+   "question": "Does the beat book carry its law on record?",
+   "registry": "beat.json",
+   "kind": "json_path",
+   "pass_condition": "beat.json 'law' is present and non-empty",
+   "path": "law"
+  },
+  {
+   "id": "FEB-13",
+   "job": "dog-patrol",
+   "question": "Has the dog patrol trust stream run at least 3 consecutive clean runs?",
+   "registry": "trustledger.json",
+   "kind": "streak_at_least",
+   "pass_condition": "streams.dog-patrol.streak >= 3",
+   "stream": "dog-patrol",
+   "expected": 3
+  },
+  {
+   "id": "FEB-14",
+   "job": "rabbit-patrol",
+   "question": "Has the rabbit patrol trust stream run at least 3 consecutive clean runs?",
+   "registry": "trustledger.json",
+   "kind": "streak_at_least",
+   "pass_condition": "streams.rabbit-patrol.streak >= 3",
+   "stream": "rabbit-patrol",
+   "expected": 3
+  },
+  {
+   "id": "FEB-15",
+   "job": "medic",
+   "question": "Is the medic trust stream present in the ledger?",
+   "registry": "trustledger.json",
+   "kind": "json_path",
+   "pass_condition": "streams.medic is present",
+   "path": "streams.medic"
+  },
+  {
+   "id": "FEB-16",
+   "job": "posting",
+   "question": "Is the posting stream's last failure recorded (not hidden)?",
+   "registry": "trustledger.json",
+   "kind": "json_path",
+   "pass_condition": "streams.posting.last_failure is present and non-empty",
+   "path": "streams.posting.last_failure"
+  },
+  {
+   "id": "FEB-17",
+   "job": "eagle-patrol",
+   "question": "Is the eagle patrol stream's last failure recorded (not hidden)?",
+   "registry": "trustledger.json",
+   "kind": "json_path",
+   "pass_condition": "streams.eagle-patrol.last_failure is present and non-empty",
+   "path": "streams.eagle-patrol.last_failure"
+  },
+  {
+   "id": "FEB-18",
+   "job": "dog-patrol",
+   "question": "Does the dog patrol stream carry a last clean reading?",
+   "registry": "trustledger.json",
+   "kind": "json_path",
+   "pass_condition": "streams.dog-patrol.last_clean is present and non-empty",
+   "path": "streams.dog-patrol.last_clean"
+  },
+  {
+   "id": "FEB-19",
+   "job": "trustledger",
+   "question": "Does the trust ledger track at least 5 streams?",
+   "registry": "trustledger.json",
+   "kind": "json_at_least",
+   "pass_condition": "len(streams) >= 5",
+   "path": "streams",
+   "expected": 5
+  },
+  {
+   "id": "FEB-20",
+   "job": "medic",
+   "question": "Has the medic stream recorded at least 1 clean run?",
+   "registry": "trustledger.json",
+   "kind": "streak_at_least",
+   "pass_condition": "streams.medic.streak >= 1",
+   "stream": "medic",
+   "expected": 1
+  },
+  {
+   "id": "FEB-21",
+   "job": "gatekeeper",
+   "question": "Does the gate registry hold at least 1000 videos?",
+   "registry": "gate.json",
+   "kind": "json_at_least",
+   "pass_condition": "len(videos) >= 1000",
+   "path": "videos",
+   "expected": 1000
+  },
+  {
+   "id": "FEB-22",
+   "job": "gatekeeper",
+   "question": "Are at least 1000 gate videos verified_real (description clean AND Studio AI = No)?",
+   "registry": "gate.json",
+   "kind": "gate_verified_at_least",
+   "pass_condition": "count of videos with desc_check == 'clean' and studio_ai == 'No' >= 1000",
+   "expected": 1000
+  },
+  {
+   "id": "FEB-23",
+   "job": "gatekeeper / reddit",
+   "question": "Are Reddit's venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.reddit.rules_read is present",
+   "venue": "reddit"
+  },
+  {
+   "id": "FEB-24",
+   "job": "gatekeeper / youtube",
+   "question": "Are YouTube's venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.youtube.rules_read is present",
+   "venue": "youtube"
+  },
+  {
+   "id": "FEB-25",
+   "job": "gatekeeper / facebook",
+   "question": "Are Facebook's venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.facebook.rules_read is present",
+   "venue": "facebook"
+  },
+  {
+   "id": "FEB-26",
+   "job": "gatekeeper / instagram",
+   "question": "Are Instagram's venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.instagram.rules_read is present",
+   "venue": "instagram"
+  },
+  {
+   "id": "FEB-27",
+   "job": "gatekeeper / threads",
+   "question": "Are Threads' venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.threads.rules_read is present",
+   "venue": "threads"
+  },
+  {
+   "id": "FEB-28",
+   "job": "gatekeeper / tiktok",
+   "question": "Are TikTok's venue rules on record in the gate?",
+   "registry": "gate.json",
+   "kind": "gate_venue",
+   "pass_condition": "venues.tiktok.rules_read is present",
+   "venue": "tiktok"
+  },
+  {
+   "id": "FEB-29",
+   "job": "schedule / dog",
+   "question": "Is the dog patrol on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.dog is present and non-empty",
+   "path": "patrols.dog"
+  },
+  {
+   "id": "FEB-30",
+   "job": "schedule / crow",
+   "question": "Is the crow patrol on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.crow is present and non-empty",
+   "path": "patrols.crow"
+  },
+  {
+   "id": "FEB-31",
+   "job": "schedule / janitor",
+   "question": "Is the janitor sweep on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.janitor is present and non-empty",
+   "path": "patrols.janitor"
+  },
+  {
+   "id": "FEB-32",
+   "job": "schedule / eagle",
+   "question": "Is the eagle patrol on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.eagle is present and non-empty",
+   "path": "patrols.eagle"
+  },
+  {
+   "id": "FEB-33",
+   "job": "schedule / community-posts",
+   "question": "Are community posts on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.community-posts is present and non-empty",
+   "path": "patrols.community-posts"
+  },
+  {
+   "id": "FEB-34",
+   "job": "schedule / dog heartbeat",
+   "question": "Does the dog patrol carry a heartbeat record?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "heartbeats.dog is present",
+   "path": "heartbeats.dog"
+  },
+  {
+   "id": "FEB-35",
+   "job": "schedule heartbeats",
+   "question": "Does the schedule registry carry at least 8 heartbeats?",
+   "registry": "schedule-registry.json",
+   "kind": "json_at_least",
+   "pass_condition": "len(heartbeats) >= 8",
+   "path": "heartbeats",
+   "expected": 8
+  },
+  {
+   "id": "FEB-36",
+   "job": "schedule law",
+   "question": "Does the schedule registry carry its law on record?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "schedule-registry 'law' is present and non-empty",
+   "path": "law"
+  },
+  {
+   "id": "FEB-37",
+   "job": "schedule / daily-summary",
+   "question": "Is the daily summary on the schedule registry?",
+   "registry": "schedule-registry.json",
+   "kind": "json_path",
+   "pass_condition": "patrols.daily-summary is present and non-empty",
+   "path": "patrols.daily-summary"
+  },
+  {
+   "id": "FEB-38",
+   "job": "codify census",
+   "question": "Does the codification census hold at least 100 rules?",
+   "registry": "codify.json",
+   "kind": "json_at_least",
+   "pass_condition": "len(entries) >= 100",
+   "path": "entries",
+   "expected": 100
+  },
+  {
+   "id": "FEB-39",
+   "job": "codify census",
+   "question": "Are at least 50 census rules fully coded?",
+   "registry": "codify.json",
+   "kind": "codify_status_at_least",
+   "pass_condition": "entries with status == 'coded' >= 50",
+   "status": "coded",
+   "expected": 50
+  },
+  {
+   "id": "FEB-40",
+   "job": "titans",
+   "question": "Do at least 10 titans stand in the registry?",
+   "registry": "titans.json",
+   "kind": "list_at_least",
+   "pass_condition": "len(titans.json) >= 10",
+   "expected": 10
+  },
+  {
+   "id": "FEB-41",
+   "job": "titans / gatekeeper",
+   "question": "Does the gatekeeper stand among the titans?",
+   "registry": "titans.json",
+   "kind": "list_contains",
+   "pass_condition": "some titan entry has program == 'gate.py'",
+   "field": "program",
+   "value": "gate.py"
+  },
+  {
+   "id": "FEB-42",
+   "job": "dog patrol log",
+   "question": "Does the dog patrol log exist and carry entries?",
+   "registry": "dog-patrol-log.md",
+   "kind": "exists",
+   "pass_condition": "dog-patrol-log.md exists and is non-empty"
+  },
+  {
+   "id": "FEB-43",
+   "job": "rabbit patrol log",
+   "question": "Does the rabbit patrol log exist and carry entries?",
+   "registry": "rabbit-patrol-log.md",
+   "kind": "exists",
+   "pass_condition": "rabbit-patrol-log.md exists and is non-empty"
+  },
+  {
+   "id": "FEB-44",
+   "job": "eagle patrol log",
+   "question": "Does the eagle patrol log exist and carry entries?",
+   "registry": "eagle-patrol-log.md",
+   "kind": "exists",
+   "pass_condition": "eagle-patrol-log.md exists and is non-empty"
+  },
+  {
+   "id": "FEB-45",
+   "job": "hawks patrol log",
+   "question": "Does the hawks patrol log exist and carry entries?",
+   "registry": "hawks-patrol-log.md",
+   "kind": "exists",
+   "pass_condition": "hawks-patrol-log.md exists and is non-empty"
+  },
+  {
+   "id": "FEB-46",
+   "job": "dog program",
+   "question": "Is the watchdog program itself on disk?",
+   "registry": "dog.py",
+   "kind": "exists",
+   "pass_condition": "dog.py exists and is non-empty"
+  },
+  {
+   "id": "FEB-47",
+   "job": "gatekeeper program",
+   "question": "Is the gatekeeper program itself on disk?",
+   "registry": "gate.py",
+   "kind": "exists",
+   "pass_condition": "gate.py exists and is non-empty"
+  },
+  {
+   "id": "FEB-48",
+   "job": "acceptance exam",
+   "question": "Does the sibling acceptance exam battery exist (kept separate from FEB-50)?",
+   "registry": "exam/questions.json",
+   "kind": "exists",
+   "pass_condition": "exam/questions.json exists and is non-empty"
+  },
+  {
+   "id": "FEB-49",
+   "job": "medic log",
+   "question": "Does the medic log exist and carry entries?",
+   "registry": "medic-log.jsonl",
+   "kind": "exists",
+   "pass_condition": "medic-log.jsonl exists and is non-empty"
+  },
+  {
+   "id": "FEB-50",
+   "job": "owl registry",
+   "question": "Does the owl registry exist and carry entries?",
+   "registry": "owl.json",
+   "kind": "exists",
+   "pass_condition": "owl.json exists and is non-empty"
+  }
+ ]
+}

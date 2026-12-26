@@ -1,0 +1,38 @@
+{
+ "magnet": {
+  "history": [
+   {
+    "note": "mutation suite WEAK: 1 of 6 mutants killed",
+    "previous": null,
+    "source": "memory/2026-12-25.md (Mutation Pass entry)",
+    "version": "1/6"
+   },
+   {
+    "note": "suite strengthened: 6/6 mutants killed (STRONG) in the Project Sandbox estate sweep",
+    "previous": "1/6",
+    "source": "memory/2026-12-26.md line 50",
+    "version": "6/6"
+   }
+  ],
+  "resolves": true,
+  "version": "6/6"
+ },
+ "owl": {
+  "history": [
+   {
+    "note": "predecessor: dHash on the raw pillarboxed canvas (hash_v 1)",
+    "previous": null,
+    "source": "bottleneck-audit-2026-12-25.md section 1",
+    "version": "1"
+   },
+   {
+    "note": "recalibration: cover_hash() trims canvas bars before dHash; hashes version-tagged hash_v 2; v1 hashes skipped as incomparable",
+    "previous": "1",
+    "source": "bottleneck-audit-2026-12-25.md section 1",
+    "version": "2"
+   }
+  ],
+  "resolves": true,
+  "version": "2"
+ }
+}

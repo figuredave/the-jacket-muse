@@ -1,0 +1,193 @@
+{
+ "names": [
+  {
+   "evidence": [
+    "memory/2026-12-25.md:2083"
+   ],
+   "phrase": "total repairman",
+   "reading": "a citizen's name \u2014 the Total Repairman (repairman.py), keeper of the one repair book. A naming, not a garble: a vivid noun phrase spoken as a short burst is a build's name.",
+   "status": "live"
+  }
+ ],
+ "reading_rules": [
+  {
+   "evidence": [
+    "workspace/sandbox/patterns.md:10"
+   ],
+   "name": "short-burst-full-order",
+   "rule": "A short burst is a complete order; execute the whole implied chain, never renegotiate it."
+  },
+  {
+   "evidence": [
+    "workspace/sandbox/patterns.md:11"
+   ],
+   "name": "garbled-read-through",
+   "rule": "Garble is the medium: read through it at full speed. Ask only if two readings lead to different irreversible actions."
+  },
+  {
+   "evidence": [
+    "workspace/sandbox/patterns.md:12"
+   ],
+   "name": "rhetorical-is-ruling",
+   "rule": "A rhetorical question is a ruling: codify the fact, never debate it."
+  },
+  {
+   "evidence": [
+    "workspace/sandbox/patterns.md:170",
+    "workspace/sandbox/patterns.md:171"
+   ],
+   "name": "registers-simultaneous",
+   "rule": "Every register is an order, and the registers run simultaneously \u2014 literal fact, structural metaphor, and operating order co-present in one statement. Read all layers in parallel, never pick one."
+  },
+  {
+   "evidence": [
+    "memory/2026-12-25.md:2024",
+    "memory/2026-12-25.md:2020"
+   ],
+   "name": "name-is-a-build-order",
+   "rule": "A name spoken with 'coded' ('Tranquility, coded', 'Baden anomalies are a virus coded') is a build order: the name is the citizen's name and 'coded' is the order to build it as code."
+  }
+ ],
+ "substitutions": [
+  {
+   "context": "Filing talk: his own post said 'license fees' and his ruling corrected it to the registration fees paid to the Copyright Office.",
+   "evidence": [
+    "memory/2026-12-25.md:1511"
+   ],
+   "garble": "license fees",
+   "gated": false,
+   "kind": "phrase",
+   "reading": "registration fees",
+   "status": "live"
+  },
+  {
+   "context": "Build orders: 'right' in the verb slot before 'the code' is the verb 'write'. Recorded three times in one night's orders.",
+   "evidence": [
+    "memory/2026-12-25.md:1957",
+    "memory/2026-12-25.md:1984",
+    "memory/2026-12-25.md:2000"
+   ],
+   "garble": "right the code",
+   "gated": false,
+   "kind": "phrase",
+   "reading": "write the code",
+   "status": "live"
+  },
+  {
+   "blocked_when_any": [
+    "song",
+    "track",
+    "shelf",
+    "audio",
+    "volume",
+    "sound",
+    "beat",
+    "music video"
+   ],
+   "context": "Speech-to-text renders 'Muse' as 'music'. Applies when 'music' stands where a person is meant (labeling, addressing, talking about Muse); blocked by music-domain words, where music means music.",
+   "evidence": [
+    "workspace/exit-handover.md:435"
+   ],
+   "fires_when_any": [
+    "you",
+    "your",
+    "picture",
+    "label",
+    "talk",
+    "say",
+    "said"
+   ],
+   "garble": "music",
+   "gated": true,
+   "kind": "word",
+   "reading": "Muse",
+   "status": "live"
+  },
+  {
+   "blocked_when_any": [],
+   "context": "Build talk: 'Can that be original coated app lol' was the order for an original coded app.",
+   "evidence": [
+    "memory/2026-12-25.md:1649"
+   ],
+   "fires_when_any": [
+    "app",
+    "code",
+    "build",
+    "original",
+    "program"
+   ],
+   "garble": "coated",
+   "gated": true,
+   "kind": "word",
+   "reading": "coded",
+   "status": "live"
+  },
+  {
+   "blocked_when_any": [],
+   "context": "In filing contexts 'license' means the copyright registration: 'I'm nervous till I get the license' (the registration he was saving to file), and his ruling replaced 'license fees' with registration fees to the Copyright Office. Outside a filing context the deciding context is absent and the read says so instead of guessing.",
+   "evidence": [
+    "memory/2026-12-25.md:1411",
+    "memory/2026-12-25.md:1511"
+   ],
+   "fires_when_any": [
+    "fees",
+    "fee",
+    "copyright",
+    "office",
+    "filing",
+    "register",
+    "registration"
+   ],
+   "garble": "license",
+   "gated": true,
+   "kind": "word",
+   "note_if_unfired": true,
+   "reading": "copyright registration",
+   "status": "live"
+  },
+  {
+   "context": "'Baden anomalies are a virus coded' \u2014 the recorded event reads it as 'bad anomalies': the anomaly-as-virus order that built the Virus Protocol.",
+   "evidence": [
+    "memory/2026-12-25.md:2020"
+   ],
+   "garble": "baden",
+   "gated": false,
+   "kind": "word",
+   "reading": "bad",
+   "status": "live"
+  },
+  {
+   "blocked_when_any": [
+    "weather",
+    "winter",
+    "snow",
+    "temperature"
+   ],
+   "context": "'It's not real cold put it in a Zombie graveyard and treat it' \u2014 the recorded ruling (the Not-Real Rule) reads 'cold' as 'called': not real \u2014 call it [that] \u2014 put it in the graveyard.",
+   "evidence": [
+    "memory/2026-12-25.md:2004"
+   ],
+   "fires_when_any": [
+    "not real",
+    "put it",
+    "put"
+   ],
+   "garble": "cold",
+   "gated": true,
+   "kind": "word",
+   "reading": "called",
+   "status": "live"
+  },
+  {
+   "garble": "coat",
+   "reading": "the Jacket",
+   "kind": "word",
+   "gated": false,
+   "context": "learned by correction",
+   "evidence": [
+    "memory/2026-12-26.md:33"
+   ],
+   "status": "live"
+  }
+ ]
+}

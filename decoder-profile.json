@@ -1,0 +1,234 @@
+{
+ "phonetic_habits": [
+  {
+   "channel": "phonetic",
+   "description": "The system's own names render as common sound-alike words: 'Muse' arrives as 'music'. The recognizer reaches for the everyday word nearest in sound, and the name it replaces is usually the most important word in the message.",
+   "evidence": [
+    "workspace/exit-handover.md:435",
+    "memory/2026-12-25.md:1154"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "music",
+     "read": "Muse"
+    }
+   ],
+   "habit": "sound-alike-name-rendering",
+   "status": "proven"
+  },
+  {
+   "channel": "phonetic",
+   "description": "Technical vocabulary renders as a sound-alike everyday word: 'coded' arrives as 'coated', and the Jacket \u2014 the system's central artifact \u2014 arrives as 'coat'. The substitute is always a real, common word; the intended word is the technical one in the same sound shape.",
+   "evidence": [
+    "memory/2026-12-25.md:1649",
+    "memory/2026-12-26.md:33"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "coated",
+     "read": "coded"
+    },
+    {
+     "in_table": true,
+     "raw": "coat",
+     "read": "the Jacket"
+    }
+   ],
+   "habit": "technical-word-sound-alike",
+   "status": "proven"
+  },
+  {
+   "channel": "phonetic",
+   "description": "Homophone function words swap in the render: 'write' arrives as 'right' \u2014 three recorded instances in one night's build orders ('right the code'). The swap is invisible to a spell-check and changes the verb of the order.",
+   "evidence": [
+    "memory/2026-12-25.md:1957",
+    "memory/2026-12-25.md:1984",
+    "memory/2026-12-25.md:2000"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "right the code",
+     "read": "write the code"
+    }
+   ],
+   "habit": "function-word-homophone-swap",
+   "status": "proven"
+  },
+  {
+   "channel": "phonetic",
+   "description": "Word boundaries move in the render: 'called' (call it) arrives as 'cold' \u2014 two words compressed into one different word. A token that makes no sense in place is often two words merged, or one word split.",
+   "evidence": [
+    "memory/2026-12-25.md:2004"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "cold",
+     "read": "called"
+    }
+   ],
+   "habit": "word-boundary-shift",
+   "status": "proven"
+  },
+  {
+   "channel": "phonetic",
+   "description": "A plain word can arrive reshaped into a proper-name form: 'bad' arrived as 'Baden'. Capitalized, name-shaped tokens mid-message are not always names \u2014 they can be ordinary words the recognizer dressed up.",
+   "evidence": [
+    "memory/2026-12-25.md:2020"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "baden",
+     "read": "bad"
+    }
+   ],
+   "habit": "unfamiliar-word-reshaping",
+   "status": "proven"
+  },
+  {
+   "channel": "phonetic",
+   "description": "Inside a domain, the render substitutes the nearest everyday term for the precise one: in filing talk, 'license' stands for the copyright registration. The deciding context is the domain being worked, not the sentence alone.",
+   "evidence": [
+    "memory/2026-12-25.md:1411",
+    "memory/2026-12-25.md:1511"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "license",
+     "read": "copyright registration"
+    },
+    {
+     "in_table": true,
+     "raw": "license fees",
+     "read": "registration fees"
+    }
+   ],
+   "habit": "domain-neighbor-substitution",
+   "status": "proven"
+  },
+  {
+   "basis": "PATTERN-INFERRED, not a recorded instance: fast-speech reduction and syllable merging are the standard finding in the ASR literature, and his proven merges (word-boundary-shift, above) plus his standing fast pace make this the expected channel for the next unseen garble. Labeled inference; it predicts, it does not testify.",
+   "channel": "phonetic",
+   "description": "Fast delivery merges syllables and short words in the render \u2014 the faster the burst, the more compression to expect, and the more the read should hunt for merged tokens before judging a word wrong.",
+   "examples": [],
+   "habit": "speed-merging",
+   "status": "pattern-inferred"
+  },
+  {
+   "basis": "PATTERN-INFERRED, not a recorded instance: inferred from the dyslexic-spelling error categories in the correction literature (Sahah, MDPI 2019, cited in decoder.py) and from his fragmentary records, where content words carry the message while connectives and endings vanish (memory/2026-12-23.md:514). No single recorded garble is charged to this habit yet.",
+   "channel": "phonetic",
+   "description": "Endings and final consonants soften or drop in the render, so a word can arrive one sound short of itself; content words survive, edges wear off.",
+   "examples": [],
+   "habit": "ending-softening",
+   "status": "pattern-inferred"
+  }
+ ],
+ "speaker": "David (Loner) \u2014 one speaker, profiled from his own record: the December day files' quote records, the pattern registry, and the Decoder's substitution table. Every habit is PROVEN (a recorded instance cited) or PATTERN-INFERRED (research + his confirmed habits, labeled as inference, never cited as fact).",
+ "structural_habits": [
+  {
+   "channel": "structural",
+   "description": "A short burst is a complete order with its whole implied chain attached. Brevity is compression, not tentativeness: the shorter the message, the more of the chain it expects the reader to execute without renegotiation.",
+   "evidence": [
+    "workspace/sandbox/patterns.md:10"
+   ],
+   "examples": [
+    {
+     "in_table": false,
+     "raw": "Fix",
+     "read": "the standing fix run, whole"
+    }
+   ],
+   "habit": "short-burst-full-order",
+   "status": "proven"
+  },
+  {
+   "channel": "structural",
+   "description": "A bare vivid noun phrase, no verb, is a naming: the thing is being named into the system. With 'coded' attached it is also the build order for that thing. 'Total repairman' named a citizen; 'Tranquility, coded' named one and ordered it built in the same breath.",
+   "evidence": [
+    "memory/2026-12-25.md:2020",
+    "memory/2026-12-25.md:2024",
+    "memory/2026-12-25.md:2083"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "Total repairman",
+     "read": "a citizen's name"
+    },
+    {
+     "in_table": false,
+     "raw": "Tranquility, coded",
+     "read": "name it + build it as code"
+    }
+   ],
+   "habit": "name-first-fragment",
+   "status": "proven"
+  },
+  {
+   "channel": "structural",
+   "description": "A single suffix word carries a whole clause: 'coded' at the end of a fragment means 'build this as code, with tests, into the system' \u2014 the entire standing build pipeline compressed into five letters.",
+   "evidence": [
+    "memory/2026-12-25.md:2020",
+    "memory/2026-12-25.md:2024"
+   ],
+   "examples": [
+    {
+     "in_table": false,
+     "raw": "X, coded",
+     "read": "build X as code"
+    }
+   ],
+   "habit": "suffix-compression",
+   "status": "proven"
+  },
+  {
+   "channel": "structural",
+   "description": "Orders stack: clauses chain with punctuation and connectives dropped, content words carrying the load, each fragment adding to the order before it \u2014 never renegotiating it. A long message of his is usually several short orders welded together, and it parses at the welds.",
+   "evidence": [
+    "memory/2026-12-25.md:1953",
+    "memory/2026-12-23.md:514"
+   ],
+   "examples": [
+    {
+     "in_table": false,
+     "raw": "Make sure Ledger keeps everything go back if you have to and screenshot make sure you fix if there's any errors missed work, work, work.",
+     "read": "four stacked orders: keep everything / go back if needed / screenshot / fix any errors or missed work"
+    }
+   ],
+   "habit": "stacked-followups",
+   "status": "proven"
+  },
+  {
+   "channel": "structural",
+   "description": "When he is happy or relaxed the messages loosen \u2014 metaphor-dense, fragments stacking faster \u2014 and the orders underneath stay exact. Looseness is a register signal about his state, never a signal that the content went soft.",
+   "evidence": [
+    "memory/2026-12-25.md:1752"
+   ],
+   "examples": [],
+   "habit": "register-stacking-when-loose",
+   "status": "proven"
+  },
+  {
+   "channel": "structural",
+   "description": "His corrections arrive as labeled pairs \u2014 the garble and its reading \u2014 and each pair is training data: the Decoder's table only admits a substitution with the recorded instance attached. One misread is a cost; the pair it produces is the asset that prevents the class.",
+   "evidence": [
+    "memory/2026-12-25.md:1154",
+    "workspace/sandbox/patterns.md:11"
+   ],
+   "examples": [
+    {
+     "in_table": true,
+     "raw": "music",
+     "read": "Muse \u2014 learned as a pair, 2026-12-25 16:44"
+    }
+   ],
+   "habit": "correction-as-training-pair",
+   "status": "proven"
+  }
+ ]
+}
