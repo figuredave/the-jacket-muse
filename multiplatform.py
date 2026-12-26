@@ -44,10 +44,28 @@ def pace_reasons(item, venue, date, gap):
     found = []
     if not gap or item is None:
         return found
-    for post in item.get("posts", []):
-        if post["venue"] == venue:
+    try:
+        run_date = _parse_date(date)
+    except (TypeError, ValueError):
+        return ["pace: the run date %r is not a valid date — "
+                "pace could not be verified" % (date,)]
+    posts = item.get("posts", [])
+    if not isinstance(posts, list):
+        return ["pace: the item's posts record is not a list — "
+                "pace could not be verified"]
+    for post in posts:
+        if not isinstance(post, dict):
             continue
-        delta = (_parse_date(date) - _parse_date(post["date"])).days
+        if post.get("venue") == venue:
+            continue
+        try:
+            posted_date = _parse_date(post.get("date"))
+        except (TypeError, ValueError):
+            found.append("pace: a post to %s carries the unreadable "
+                "date %r — pace could not be verified for it"
+                % (post.get("venue"), post.get("date")))
+            continue
+        delta = (run_date - posted_date).days
         if 0 <= delta < gap:
             message = ("pace: posted to %s on %s, only %dd ago "
                 "(< %dd gap)" % (post["venue"], post["date"], delta, gap))
@@ -62,7 +80,8 @@ def plan_run(cfg, state, item_id, venues, date, pace_gap_days=None,
     pace_gap_days = pace_gap_days or {}
     extras = cfg.get("venue_extras", {})
     plans = []
-    item = state["items"].get(item_id)
+    items = state.get("items")
+    item = items.get(item_id) if isinstance(items, dict) else None
     for venue in venues:
         reasons = []
         ok, why = gk.canpost_reason(cfg, state, item_id, venue)
@@ -70,7 +89,10 @@ def plan_run(cfg, state, item_id, venues, date, pace_gap_days=None,
             reasons.extend(why)
         venue_extras = extras.get(venue, {})
         cap = venue_extras.get("max_hashtags")
-        if cap is not None and hashtags > cap:
+        if cap is not None and not isinstance(cap, (int, float)):
+            reasons.append("this venue's hashtag cap %r is not a "
+                "number — the cap could not be checked" % (cap,))
+        elif cap is not None and hashtags > cap:
             reasons.append("hashtags %d over this venue's cap %d"
                 % (hashtags, cap))
         if has_link_in_body and venue_extras.get("links_in_body") is False:
@@ -100,6 +122,10 @@ def record_run(cfg, cfg_path, state, item_id, plans, date, urls):
             raise ValueError(
                 "refusing to record %s: plan was STOP (%s)"
                 % (venue, "; ".join(plan["reasons"])))
+        items = state.get("items")
+        if not isinstance(items, dict) or item_id not in items:
+            raise ValueError(
+                "refusing to record %s: no such item: %s" % (venue, item_id))
         state["items"][item_id].setdefault("posts", []).append(
             {"venue": venue, "date": date, "url": urls[venue]})
         done.append(venue)

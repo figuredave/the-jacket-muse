@@ -35,7 +35,18 @@ def violations(cfg, state):
     for item_id, item in sorted(state["items"].items()):
         status, _, _ = status_of(cfg, item)
         seen = {}
-        for post in item.get("posts", []):
+        posts = item.get("posts", [])
+        if not isinstance(posts, list):
+            out.append("MALFORMED POSTS: %s has a posts entry that is "
+                       "not a list: %r" % (item_id, posts))
+            posts = []
+        for post in posts:
+            if not isinstance(post, dict) or not all(
+                    key in post for key in ("venue", "date", "url")):
+                out.append("MALFORMED POST: %s has a post record that is "
+                           "not a complete venue/date/url object: %r"
+                           % (item_id, post))
+                continue
             venue, date, url = post["venue"], post["date"], post["url"]
             if status != "verified":
                 message = "UNVERIFIED POST: %s posted to %s on %s while %s (%s)" % (item_id, venue, date, status, url)
@@ -58,10 +69,17 @@ def main(argv):
     cfg_path = os.path.join(here, "gate-config.json")
     if "--config" in args:
         i = args.index("--config")
+        if i + 1 >= len(args):
+            print("usage: patrol.py --config PATH")
+            return 2
         cfg_path = args[i + 1]
         del args[i:i + 2]
-    cfg = load_config(cfg_path)
-    state = load_state(cfg, cfg_path)
+    try:
+        cfg = load_config(cfg_path)
+        state = load_state(cfg, cfg_path)
+    except ValueError as exc:
+        print("UNREADABLE STATE: %s" % exc)
+        return 2
     bad = violations(cfg, state)
     for line in bad:
         print(line)

@@ -50,12 +50,17 @@ SOURCE_MARKERS = ["http://", "https://", "source:", "according to",
 
 
 def rail_log(event):
-    """Append one event to the rail log. Append-only; never trims."""
+    """Append one event to the rail log. Append-only; never trims.
+    A log that cannot be written never crashes the rail itself —
+    the verdict still stands and is still returned."""
     entry = {"timestamp": datetime.now().isoformat(timespec="seconds"),
              "rail": event.get("rail"), "subject": event.get("subject"),
              "verdict": event.get("status"), "reading": event.get("reading")}
-    with open(RAIL_LOG, "a") as log_file:
-        log_file.write(json.dumps(entry, separators=(",", ":")) + "\n")
+    try:
+        with open(RAIL_LOG, "a") as log_file:
+            log_file.write(json.dumps(entry, separators=(",", ":")) + "\n")
+    except OSError:
+        pass
 
 
 def finish(rail_name, subject, status, reading):
@@ -67,12 +72,21 @@ def finish(rail_name, subject, status, reading):
 
 
 def load_json_file(path):
-    """Read a JSON store; return None when it cannot be read."""
+    """Read a JSON store; return None when it cannot be read, or when
+    what it holds is not a store object at all."""
     try:
         with open(path) as store_file:
-            return json.load(store_file)
+            data = json.load(store_file)
     except Exception:
         return None
+    return data if isinstance(data, dict) else None
+
+
+def store_section(store, key):
+    """One section of a store (videos, venues) as a dict — an empty
+    dict when the section is missing or is not an object."""
+    section = store.get(key)
+    return section if isinstance(section, dict) else {}
 
 
 def video_status(record):
@@ -115,9 +129,22 @@ def gate_unreadable(rail_name, subject):
                   "gate.json could not be read — no reading, no verdict")
 
 
+def posted_entries(record):
+    """The record's posted list — empty when it is not a list."""
+    posted = record.get("posted", [])
+    return posted if isinstance(posted, list) else []
+
+
+def dict_posted_entries(record):
+    """The record's posted entries that are objects — anything else
+    sitting in the list is not a post record and cannot match."""
+    return [entry for entry in posted_entries(record)
+            if isinstance(entry, dict)]
+
+
 def same_day_post(record, day):
     """Name a same-day prior post (spacing rule), or return None."""
-    for posted_entry in record.get("posted", []):
+    for posted_entry in dict_posted_entries(record):
         if posted_entry.get("date") == day:
             venue_name = posted_entry.get("venue")
             return f"already posted {day} ({venue_name}) — never same-day twice"
@@ -132,10 +159,14 @@ def post_rail(video_id, venue, day):
     subject = f"{video_id} -> {venue} on {day}"
     if gate is None:
         return gate_unreadable("post", subject)
-    record = gate.get("videos", {}).get(video_id)
+    record = store_section(gate, "videos").get(video_id)
     if record is None:
         return finish("post", subject, "HOLD",
             f"{video_id} is not in the gate registry — no readings on record")
+    if not isinstance(record, dict):
+        return finish("post", subject, "HOLD",
+            f"the registry entry for {video_id} is not a record object "
+            "— its readings cannot be read")
     status = video_status(record)
     readings = (f"desc_check={record.get('desc_check')}, "
                 f"studio_ai={record.get('studio_ai')} -> status {status}")
@@ -143,7 +174,9 @@ def post_rail(video_id, venue, day):
     if status != "verified_real":
         problems.append("not verified_real; missing: "
             + (", ".join(missing_readings(record)) or "n/a"))
-    venue_record = gate.get("venues", {}).get(venue)
+    venue_record = store_section(gate, "venues").get(venue)
+    if not isinstance(venue_record, dict):
+        venue_record = None
     if venue_record is None:
         problems.append(f"venue rules not on record for {venue}")
     spacing_problem = same_day_post(record, day)
@@ -159,9 +192,13 @@ def post_rail(video_id, venue, day):
 def posted_match(record, video_id, content_key, venue):
     """One prior-post match for the key at this venue, or None."""
     platform = venue_platform(venue)
-    for posted_entry in record.get("posted", []):
-        key_hits = video_id == content_key or content_key in posted_entry.get("url", "")
-        venue_hits = venue_platform(posted_entry.get("venue", "")) == platform
+    for posted_entry in dict_posted_entries(record):
+        url = posted_entry.get("url")
+        key_hits = video_id == content_key or \
+            (isinstance(url, str) and content_key in url)
+        entry_venue = posted_entry.get("venue")
+        venue_hits = isinstance(entry_venue, str) and \
+            venue_platform(entry_venue) == platform
         if key_hits and venue_hits:
             return (f"gate posted record: {video_id} already posted to "
             f"{posted_entry.get('venue')} on {posted_entry.get('date')} "
@@ -169,14 +206,28 @@ def posted_match(record, video_id, content_key, venue):
     return None
 
 
+def vault_seed(vault):
+    """One vault's seed entries — empty when the seed is not a list."""
+    seed = vault.get("seed", [])
+    return seed if isinstance(seed, list) else []
+
+
+def vault_list(vaults):
+    """The store's vaults — empty when the section is not a list."""
+    entries = vaults.get("vaults", [])
+    return entries if isinstance(entries, list) else []
+
+
 def vault_match(vaults, content_key, venue):
     """One vault entry naming the key on this venue's platform, or None."""
     platform = venue_platform(venue)
-    for vault in vaults.get("vaults", []):
+    for vault in vault_list(vaults):
+        if not isinstance(vault, dict):
+            continue
         if vault.get("platform") != platform:
             continue
-        for entry in vault.get("seed", []):
-            if content_key in entry:
+        for entry in vault_seed(vault):
+            if isinstance(entry, str) and content_key in entry:
                 return f"vault ({platform}) already holds it: {entry[:120]}"
     return None
 
@@ -191,7 +242,9 @@ def twice_rail(content_key, venue):
         return finish("twice", subject, "NOT-RUN",
             "gate.json and vaults.json both unreadable — no reading, no verdict")
     if gate is not None:
-        for video_id, record in gate.get("videos", {}).items():
+        for video_id, record in store_section(gate, "videos").items():
+            if not isinstance(record, dict):
+                continue
             found = posted_match(record, video_id, content_key, venue)
             if found:
                 return finish("twice", subject, "HOLD", found)
@@ -201,12 +254,14 @@ def twice_rail(content_key, venue):
             return finish("twice", subject, "HOLD", found)
     searched = []
     if gate is not None:
-        total_posted = sum(len(record.get("posted", []))
-            for record in gate.get("videos", {}).values())
+        total_posted = sum(len(posted_entries(record))
+            for record in store_section(gate, "videos").values()
+            if isinstance(record, dict))
         searched.append(f"{total_posted} gate posted records")
     if vaults is not None:
-        total_entries = sum(len(vault.get("seed", []))
-            for vault in vaults.get("vaults", []))
+        total_entries = sum(len(vault_seed(vault))
+            for vault in vault_list(vaults)
+            if isinstance(vault, dict))
         searched.append(f"{total_entries} vault entries")
     return finish("twice", subject, "PASS",
                   f"no prior post of this content to {venue} in "
@@ -247,10 +302,14 @@ def ai_rail(video_id, venue):
     subject = f"{video_id} -> {venue}"
     if gate is None:
         return gate_unreadable("ai", subject)
-    record = gate.get("videos", {}).get(video_id)
+    record = store_section(gate, "videos").get(video_id)
     if record is None:
         return finish("ai", subject, "NOT-RUN",
             f"{video_id} is not in the gate registry — no AI reading exists")
+    if not isinstance(record, dict):
+        return finish("ai", subject, "NOT-RUN",
+            f"the registry entry for {video_id} is not a record object "
+            "— no AI reading can be read from it")
     studio_reading = record.get("studio_ai")
     desc_reading = record.get("desc_check")
     readings = f"studio_ai={studio_reading}, desc_check={desc_reading}"
